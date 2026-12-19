@@ -1,0 +1,13 @@
+/*
+ * Until the design tokens arrive (Part 03, task 03.2 replaces this file), use the browser's
+ * own dark or light system colours. An explicit background lets contrast checks (axe) and
+ * every browser compute the same colours the visitor sees.
+ */
+:root {
+  color-scheme: dark light;
+}
+
+body {
+  background-color: Canvas;
+  color: CanvasText;
+}

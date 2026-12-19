@@ -1,6 +1,7 @@
 packages:
   - "apps/*"
   - "packages/*"
+  - "e2e"
 
 # eslint-plugin-react 7.37 and eslint-plugin-jsx-a11y 6.10 declare peer support up to
 # ESLint 9, but run on ESLint 10 with our config (verified in Part 01, docs/QUESTIONS.md Q52).

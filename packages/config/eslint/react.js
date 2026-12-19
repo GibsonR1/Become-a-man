@@ -53,5 +53,3 @@ export const reactConfig = tseslint.config(...baseConfig, {
     "react/jsx-filename-extension": "off",
   },
 });
-
-export default reactConfig;

@@ -53,7 +53,7 @@ Also export `pillarIcon` (lucide names from §6.6; settle the Flame/Sunrise choi
   - `[data-theme="light"] { … }`
   - `@theme inline { --color-bg: var(--color-bg); …, --font-display, --font-sans, --breakpoint-* … }`, so Tailwind utilities like `bg-bg`, `text-text-muted`, `bg-accent`, `text-on-accent` and `ring-focus-ring` exist
 - Commit the generated file with a header comment "Generated — edit tokens.ts". Add a unit test that fails if theme.css is stale (regenerate in memory and compare).
-- apps/web: install tailwindcss 4.3.x and @tailwindcss/postcss. `postcss.config.mjs`. `app/globals.css` contains `@import "tailwindcss"`, then `@import "@bam/ui/tokens/theme.css"`, then `@source` for `packages/ui/src`.
+- apps/web: install tailwindcss 4.3.x and @tailwindcss/postcss. `postcss.config.mjs`. `app/globals.css` (replacing the interim system-colour rules from Part 02) contains `@import "tailwindcss"`, then `@import "@bam/ui/tokens/theme.css"`, then `@source` for `packages/ui/src`.
 - Global base styles in globals.css:
   - body uses `bg-bg text-text font-sans antialiased`
   - `:focus-visible` gets the 2 px focus ring with a 2 px offset

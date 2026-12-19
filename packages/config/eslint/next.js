@@ -15,5 +15,3 @@ export const nextConfig = tseslint.config(...reactConfig, {
     ...nextPlugin.configs["core-web-vitals"].rules,
   },
 });
-
-export default nextConfig;

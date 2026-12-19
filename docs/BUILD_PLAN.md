@@ -95,6 +95,8 @@ Versions were checked against the npm registry and nodejs.org on 2026-12-18. Pin
 ├─ scripts/
 │  ├─ verify.mjs                 runs Check 1 in order, stops on first failure
 │  ├─ audit-code.mjs             Check 2 scan: TODO, FIXME, placeholder text, any, console.log, @ts-ignore, .only, .skip
+│  ├─ lib/audit-rules.mjs        the audit rules, unit tested (audit-rules.test.mjs)
+│  ├─ run-e2e.mjs                runs Playwright from the root and forwards arguments (`pnpm e2e -- --grep @partNN`)
 │  └─ screenshots.mjs            Check 3: screenshots of a part's routes at 375/768/1280 × dark/light
 ├─ apps/
 │  ├─ web/                       Next.js 16 App Router
@@ -178,10 +180,10 @@ Versions were checked against the npm registry and nodejs.org on 2026-12-18. Pin
 │  ├─ migrations/<timestamp>_<name>.sql
 │  ├─ tests/<area>.test.sql      pgTAP RLS tests
 │  └─ functions/embed/index.ts   gte-small embeddings
-├─ e2e/
+├─ e2e/                         workspace package @bam/e2e (own tsconfig and lint)
 │  ├─ playwright.config.ts
 │  ├─ fixtures/                  persona + scenario cookies, test helpers
-│  ├─ utils/                     axe.ts (expectNoA11yViolations), screenshots.ts, routes.ts (route registry per part)
+│  ├─ utils/                     axe.ts (expectNoA11yViolations), theme.ts (setTheme), console.ts, mock-session.ts (persona and scenario cookies), routes.ts (route registry per part)
 │  └─ tests/<area>/*.spec.ts     tagged @partNN and @a11y
 └─ docs/
    ├─ PLAN.md  BUILD_PLAN.md  QUESTIONS.md  CHECKLIST.md  PROGRESS.md

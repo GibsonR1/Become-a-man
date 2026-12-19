@@ -2,6 +2,29 @@
 
 Newest entry first. Each part adds a dated entry: what was done, the check results, anything fixed in an earlier part, and the next part.
 
+## 2026-12-19: Part 02: Quality gates, testing and CI, done
+
+**Next: Part 03: Design tokens, fonts and theme** (`docs/prompts/part-03-design-tokens-theme.md`). Type "Continue" or "Start Part 3." to begin.
+
+What was done:
+- Vitest 5 (projects: core, db, scripts in node; ui, web in jsdom) with React Testing Library; core coverage of at least 90% is enforced. 23 tests.
+- Playwright 1.66 + axe in a new `e2e/` workspace package: smoke spec, registry-driven a11y sweep (WCAG 2.2 AA, dark and light), route registry, theme/console/mock-session helpers.
+- `pnpm screenshots`, `pnpm audit:code` (unit-tested rules + knip) and `pnpm verify` (7 steps, stops at the first failure, summary table).
+- CI workflow (verify, gitleaks, `pnpm audit`) with every action pinned to a commit SHA; actionlint clean.
+- Root tooling (`scripts/`, `vitest.config.ts`) is now type-checked and linted too.
+
+Checks (final run): `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium pnpm verify` passed all 7 steps: typecheck, lint, format, test 23/23, build, e2e 6/6 (a11y 4/4), audit:code 0 problems and knip clean. Peers clean, `pnpm audit` clean. Screenshots: 6 PNG + 2 JPEG with no console problems. Report: `docs/reports/part-02-report.md`.
+
+Fix to Part 01: the new a11y sweep found that the not-found link failed colour contrast in dark mode, because the page had no explicit background. `apps/web/app/globals.css` now sets the `Canvas`/`CanvasText` system colours (replaced by tokens in task 03.2). Part 01's checks were re-run in this part's final run and pass.
+
+Decisions to know about:
+- `pnpm e2e -- --grep @partNN` now filters correctly (pnpm 12 passes the `--` through; a small wrapper drops it).
+- The e2e server never reuses a running server, so tests always hit the build they just made.
+- The a11y sweep fails loudly on member/admin routes until persona support lands in Part 08 (task 08.7).
+- CI has not run yet on GitHub; this push is its first run.
+
+---
+
 ## 2026-12-19: Part 01: Monorepo scaffold, done
 
 **Next: Part 02: Quality gates, testing and CI** (`docs/prompts/part-02-quality-gates.md`). Type "Continue" or "Start Part 2." to begin.

@@ -16,9 +16,6 @@
     },
     "lint": {
       "dependsOn": ["^typecheck"]
-    },
-    "test": {
-      "outputs": ["coverage/**"]
     }
   }
 }

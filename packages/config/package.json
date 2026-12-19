@@ -11,7 +11,9 @@
     "./eslint/base": "./eslint/base.js",
     "./eslint/react": "./eslint/react.js",
     "./eslint/next": "./eslint/next.js",
-    "./prettier": "./prettier/index.json"
+    "./prettier": "./prettier/index.json",
+    "./eslint/node": "./eslint/node.js",
+    "./vitest/setup-dom": "./vitest/setup-dom.ts"
   },
   "dependencies": {
     "@eslint/js": "10.0.1",
@@ -21,7 +23,6 @@
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "17.15.0",
-    "prettier": "3.10.3",
     "typescript-eslint": "8.76.0"
   },
   "devDependencies": {

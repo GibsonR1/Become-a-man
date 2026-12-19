@@ -40,5 +40,3 @@ export const baseConfig = tseslint.config(
     extends: [tseslint.configs.disableTypeChecked],
   },
 );
-
-export default baseConfig;

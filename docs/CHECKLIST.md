@@ -55,20 +55,20 @@ Verification:
 
 Tasks:
 
-- [ ] 02.1 Set up Vitest
-- [ ] 02.2 Write the first unit and component tests
-- [ ] 02.3 Set up Playwright and axe
-- [ ] 02.4 Write the screenshot script
-- [ ] 02.5 Write the code audit script and knip
-- [ ] 02.6 Write the verify script
-- [ ] 02.7 Add CI
+- [x] 02.1 Set up Vitest
+- [x] 02.2 Write the first unit and component tests
+- [x] 02.3 Set up Playwright and axe
+- [x] 02.4 Write the screenshot script
+- [x] 02.5 Write the code audit script and knip
+- [x] 02.6 Write the verify script
+- [x] 02.7 Add CI
 
 Verification:
 
-- [ ] 02.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
-- [ ] 02.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
-- [ ] 02.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
-- [ ] 02.R Report `docs/reports/part-02-report.md` written, PROGRESS.md entry added, commit `Part 02: Quality gates, testing and CI` pushed
+- [x] 02.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
+- [x] 02.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
+- [x] 02.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
+- [x] 02.R Report `docs/reports/part-02-report.md` written, PROGRESS.md entry added, commit `Part 02: Quality gates, testing and CI` pushed
 
 **Definition of done:** every box above is ticked in one final run, with no failing or skipped check.
 
@@ -84,7 +84,7 @@ Verification:
 Tasks:
 
 - [ ] 03.1 Write the token source
-- [ ] 03.2 Generate theme.css and set up Tailwind v4
+- [ ] 03.2 Generate theme.css and set up Tailwind v4 (replaces the interim `app/globals.css` system colours from Part 02)
 - [ ] 03.3 Load the fonts
 - [ ] 03.4 Theme switching (includes the Part 01 follow-ups: `color-scheme` per theme and `viewport.themeColor`)
 - [ ] 03.5 Add the hooks
@@ -230,7 +230,7 @@ Tasks:
 - [ ] 08.4 Repository interfaces
 - [ ] 08.5 Mock store and seeds
 - [ ] 08.6 Personas and scenarios
-- [ ] 08.7 Wire the data source and session into apps/web
+- [ ] 08.7 Wire the data source and session into apps/web (includes: persona and scenario support in the e2e a11y sweep, so member and admin routes can be registered)
 - [ ] 08.8 Contract test suite
 
 Verification:
@@ -1625,7 +1625,7 @@ Tasks:
 - [ ] 61.2 Database review
 - [ ] 61.3 Headers and CSP
 - [ ] 61.4 Export and delete
-- [ ] 61.5 Scans
+- [ ] 61.5 Scans (includes: if the repo moves to a GitHub organisation, add the `GITLEAKS_LICENSE` secret that gitleaks-action needs there)
 - [ ] 61.6 Abuse tests
 - [ ] 61.7 Security review skill
 
