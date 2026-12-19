@@ -128,7 +128,7 @@ if (!values["base-url"]) {
       cwd: ROOT,
       stdio: "ignore",
       detached: true,
-      env: { ...process.env, DATA_SOURCE: "mock" },
+      env: { ...process.env, DATA_SOURCE: "mock", STYLEGUIDE_PUBLIC: "true" },
     },
   );
   await waitForServer(baseURL);

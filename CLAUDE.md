@@ -7,7 +7,7 @@ Read these instead of guessing. Do not copy them here.
 - `docs/PLAN.md`: the product plan (source of truth for what to build)
 - `docs/BUILD_PLAN.md`: stack, repo layout, routes, components, design system, data model, testing, security, build order
 - `docs/CHECKLIST.md`: every part and task, with checkboxes and the PLAN.md coverage table
-- `docs/QUESTIONS.md`: open questions with the defaults assumed (Q01–Q51)
+- `docs/QUESTIONS.md`: open questions and decisions, with the defaults assumed (Q01 onward)
 - `docs/prompts/part-NN-<slug>.md`: one self-contained prompt per part
 - `docs/PROGRESS.md`: dated log of what is done and what is next
 

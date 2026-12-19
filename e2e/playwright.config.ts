@@ -28,7 +28,7 @@ export default defineConfig({
         command: `pnpm exec turbo run build --filter=@bam/web --output-logs=errors-only && pnpm --filter @bam/web exec next start --port ${String(PORT)}`,
         cwd: "..",
         url: baseURL,
-        env: { DATA_SOURCE: "mock" },
+        env: { DATA_SOURCE: "mock", STYLEGUIDE_PUBLIC: "true" },
         // Never reuse a server already on the port: it could be serving an old build.
         reuseExistingServer: false,
         timeout: 180_000,

@@ -1,13 +1,75 @@
-/*
- * Until the design tokens arrive (Part 03, task 03.2 replaces this file), use the browser's
- * own dark or light system colours. An explicit background lets contrast checks (axe) and
- * every browser compute the same colours the visitor sees.
- */
-:root {
-  color-scheme: dark light;
+@import "tailwindcss";
+@import "@bam/ui/tokens/theme.css";
+
+@source "../../../packages/ui/src";
+
+/* Themes are chosen by the member (data-theme on <html>), not by the system setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* Tabular figures for scores, timers and counts. */
+@utility numeric {
+  font-variant-numeric: tabular-nums;
 }
 
-body {
-  background-color: Canvas;
-  color: CanvasText;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-body text-text antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-display tracking-[0.02em] text-balance uppercase;
+  }
+
+  h1 {
+    @apply text-h1;
+  }
+
+  h2 {
+    @apply text-h2;
+  }
+
+  h3 {
+    @apply text-h3;
+  }
+
+  h4 {
+    @apply text-h4;
+  }
+
+  a {
+    @apply text-accent-text underline underline-offset-4;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bam-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--bam-color-accent);
+    color: var(--bam-color-on-accent);
+  }
+}
+
+/*
+ * Reduced motion (docs/BUILD_PLAN.md §6.4): no animations or transforms in motion; only
+ * opacity fades of 120 ms or less remain.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity !important;
+    transition-duration: min(var(--duration-fast), 120ms) !important;
+    scroll-behavior: auto !important;
+  }
 }

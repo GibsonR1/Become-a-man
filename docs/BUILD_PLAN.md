@@ -456,11 +456,11 @@ Shared states used below: **default, hover, focus-visible, active, disabled, loa
 
 ## 6. Design system spec
 
-Source of truth: `packages/ui/src/tokens/tokens.ts`. A build script (`pnpm --filter @bam/ui tokens`) generates `theme.css`, which holds the CSS variables for `:root[data-theme="dark"]` (the default) and `[data-theme="light"]`, plus the Tailwind `@theme` mapping. Components use only semantic tokens, never raw hex values. A lint rule forbids raw hex values in `.tsx` files.
+Source of truth: `packages/ui/src/tokens/tokens.ts`. A build script (`pnpm --filter @bam/ui tokens`) generates `theme.css`, which holds the CSS variables (`--bam-color-*`, `--bam-shadow-*`) for `:root, [data-theme="dark"]` (the default) and `[data-theme="light"]`, plus the Tailwind `@theme inline` mapping (Tailwind's default colours, font sizes, fonts, radii, shadows, easings and breakpoints are cleared, so only tokens exist as utilities). Hand-written CSS uses the `--bam-*` variables, because Tailwind emits its own `--color-*` variables only for classes in use. Server code reads token values from `@bam/ui/tokens`. Components use only semantic tokens, never raw hex values. A lint rule forbids raw hex values in `.tsx` files.
 
 ### 6.1 Colour tokens
 
-Contrast ratios were computed during planning against bg / surface / raised.
+Contrast ratios are against bg / surface / raised, rounded to 1 decimal (four planning values were corrected in Part 03 after recomputation; `border-input` on dark `surface-raised` is 3.05:1, just above the 3:1 minimum).
 
 | Token | Dark (default) | Contrast (dark) | Light | Contrast (light) | Use |
 | --- | --- | --- | --- | --- | --- |
@@ -469,18 +469,18 @@ Contrast ratios were computed during planning against bg / surface / raised.
 | `surface-raised` | #23262B | n/a | #EFEBE4 | n/a | popovers, hovered cards, inputs |
 | `text` | #EDE8DF | 15.7 / 14.0 / 12.4 | #16181B | 16.1 / 17.8 / 15.0 | body text |
 | `text-muted` | #A39D93 | 7.1 / 6.3 / 5.6 | #55514B | 7.1 / 7.9 / 6.6 | secondary text |
-| `text-subtle` | #938D84 | 5.8 / 5.2 / 4.6 | #6E6961 | 4.9 / 5.5 / 4.6 | hints, timestamps |
+| `text-subtle` | #938D84 | 5.8 / 5.2 / 4.6 | #6E6961 | 4.9 / 5.4 / 4.6 | hints, timestamps |
 | `accent` (fill) | #B8863B | 6.0 on bg | #B8863B | n/a | primary button fill, progress, ranks |
 | `on-accent` | #0E0F11 | 5.95 on accent | #16181B | 5.5 on accent | text on bronze fills |
 | `accent-text` | #D4A257 | 8.3 / 7.4 / 6.6 | #8A6224 | 4.9 / 5.5 / 4.6 | bronze text and links, focus ring |
-| `accent-hover` | #C99A4E | 7.5 with on-accent | #A2772F | n/a | hover fill |
+| `accent-hover` | #C99A4E | 7.5 with on-accent | #C99A4E | 7.0 with on-accent | hover fill (light was #A2772F, which gave on-accent text only 4.4:1; corrected in Part 03) |
 | `steel` (chart fill) | #6E8BA3 | 5.4 / 4.8 / 4.3 | #4A6378 | 5.7 / 6.3 / 5.3 | charts, secondary graphics |
-| `steel-text` | #8FA9BE | 7.8 / 7.0 / 6.2 | #3E5567 | 7.0 / 7.8 / 6.6 | secondary actions text |
+| `steel-text` | #8FA9BE | 7.8 / 7.0 / 6.2 | #3E5567 | 7.0 / 7.8 / 6.5 | secondary actions text |
 | `success` | #6FAF7F | 7.4 / 6.6 / 5.9 | #2F6B3E | 5.8 / 6.4 / 5.4 | streak kept, done |
-| `warning` | #D9A441 | 8.5 / 7.6 / 6.8 | #8A5A00 | 5.4 / 5.9 / 5.0 | streak at risk |
+| `warning` | #D9A441 | 8.5 / 7.6 / 6.7 | #8A5A00 | 5.4 / 5.9 / 5.0 | streak at risk |
 | `danger` | #E0756C | 6.3 / 5.6 / 5.0 | #A33A32 | 5.9 / 6.5 / 5.5 | missed, destructive, errors |
 | `border` | #33373D | decorative | #D8D2C8 | decorative | card dividers (not the only cue) |
-| `border-input` | #6B7079 | 3.9 / 3.4 / 3.1 | #857E73 | 3.6 / 4.0 / 3.4 | form control boundaries (≥3:1, WCAG 1.4.11) |
+| `border-input` | #6B7079 | 3.9 / 3.4 / 3.0 | #857E73 | 3.6 / 4.0 / 3.4 | form control boundaries (≥3:1, WCAG 1.4.11) |
 | `focus-ring` | #D4A257 | 8.3 on bg | #8A6224 | 4.9 on bg | 2 px ring + 2 px offset |
 | Pillar marks | mind #8FA9BE, strength #E0756C, character #D4A257, connection #6FAF7F, mission #C9B48A, spirit #B39DDB | ≥4.5 on surface | darker set (#3E5567, #A33A32, #8A6224, #2F6B3E, #6E5C2E, #5E4B8B) | ≥4.5 | chips, chart series; always paired with icon + label |
 
@@ -547,7 +547,7 @@ Tailwind v4 `@theme` sets `--breakpoint-md: 48rem; --breakpoint-lg: 64rem; --bre
 ### 6.6 Icons
 
 - **Icon set:** lucide-react only. Stroke 1.75, sizes 16 / 20 / 24.
-- **Pillar icons:** Mind `Brain`, Strength `Dumbbell`, Character `Shield`, Connection `Users`, Mission `Target`, Spirit `Flame` (or `Sunrise` if Flame is used for streaks; decide in Part 03 and record it in tokens).
+- **Pillar icons:** Mind `Brain`, Strength `Dumbbell`, Character `Shield`, Connection `Users`, Mission `Target`, Spirit `Sunrise`. Flame is reserved for streaks (decided in Part 03, recorded in `pillarIcon` in tokens.ts).
 - Decorative icons get `aria-hidden`. Icon-only buttons require a `label`.
 
 ### 6.7 Accessibility rules (WCAG 2.2 AA)

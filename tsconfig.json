@@ -7,5 +7,5 @@
     "lib": ["ES2023", "DOM"],
     "types": ["node"]
   },
-  "include": ["vitest.config.ts", "eslint.config.mjs", "scripts/**/*.mjs"]
+  "include": ["vitest.config.ts", "eslint.config.mjs", "prettier.config.mjs", "scripts/**/*.mjs"]
 }

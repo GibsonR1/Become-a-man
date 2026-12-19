@@ -2,6 +2,29 @@
 
 Newest entry first. Each part adds a dated entry: what was done, the check results, anything fixed in an earlier part, and the next part.
 
+## 2026-12-19: Part 03: Design tokens, fonts and theme, done
+
+**Next: Part 04: Form and basic primitives** (`docs/prompts/part-04-primitives-forms.md`). Type "Continue" or "Start Part 4." to begin.
+
+What was done:
+- `packages/ui/src/tokens/tokens.ts` (every §6 token) → generated `theme.css` (CSS variables per theme + Tailwind v4 `@theme inline`, Tailwind defaults cleared), with a freshness test.
+- Tailwind 4.3 in apps/web; Oswald + Inter via `next/font`; base styles (focus ring, selection, reduced motion).
+- `ThemeProvider` / `ThemeToggle` (dark first, no flash, theme-color meta follows the theme), `useMediaQuery`, `useReducedMotion`.
+- Emblem, wordmark, `icon.svg`, Apple icon (logo is a replaceable draft, Q08).
+- `/styleguide` v1 with live contrast ratios (`contrastRatio` in `@bam/core`); a lint rule against raw colours in `.tsx`.
+
+Checks (final run): `pnpm verify` passed all 7 steps: typecheck, lint, format, test 65/65, build, e2e 16/16 (a11y 6/6), audit:code 0 problems with knip clean. Frozen install and peers clean, `pnpm audit` clean. Screenshots: 12 PNG + 4 JPEG with no console problems. Report: `docs/reports/part-03-report.md`.
+
+Corrections and decisions to know about:
+- BUILD_PLAN §6.1: four contrast values corrected (rounding), and light `accent-hover` changed from #A2772F to #C99A4E, because dark button text on the old hover fill was only 4.4:1.
+- `steel` is a chart fill and is held to 3:1 (graphics), not 4.5:1; `CONTRAST_MINIMUM` in tokens.ts records this.
+- Spirit's icon is Sunrise; Flame is reserved for streaks.
+- `cn()` now knows our token names (before, `cn("text-body", "text-text-muted")` dropped the font size).
+- pnpm 12 needs an explicit build-script decision: `allowBuilds: { esbuild: false }` (without it CI's install would fail).
+- The interim home, not-found and error pages now have token spacing (Tailwind's reset had removed it).
+
+---
+
 ## 2026-12-19: Part 02: Quality gates, testing and CI, done
 
 **Next: Part 03: Design tokens, fonts and theme** (`docs/prompts/part-03-design-tokens-theme.md`). Type "Continue" or "Start Part 3." to begin.

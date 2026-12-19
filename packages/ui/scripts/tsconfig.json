@@ -1,0 +1,7 @@
+{
+  "extends": "@bam/config/tsconfig/node-library.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": [".", "../src/tokens"]
+}

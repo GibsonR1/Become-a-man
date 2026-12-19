@@ -21,7 +21,11 @@ export interface RegisteredRoute {
   readonly scenarios?: readonly Scenario[];
 }
 
-export const ROUTES: readonly RegisteredRoute[] = [{ path: "/", part: "01", auth: "public" }];
+export const ROUTES: readonly RegisteredRoute[] = [
+  { path: "/", part: "01", auth: "public" },
+  // Development tool; production serves it only with STYLEGUIDE_PUBLIC=true (set for e2e).
+  { path: "/styleguide", part: "03", auth: "public" },
+];
 
 /** A file-name-safe slug for a route path: "/" → "home", "/app/track" → "app-track". */
 export function routeSlug(path: string): string {

@@ -9,3 +9,8 @@ packages:
 overrides:
   "eslint-plugin-react>eslint:peer": "^9.7 || ^10"
   "eslint-plugin-jsx-a11y>eslint:peer": "^9 || ^10"
+
+# Install scripts are opt-in (pnpm 12). esbuild (used by tsx) works from its platform
+# binary package without its install script, so the script stays off (Part 03).
+allowBuilds:
+  esbuild: false

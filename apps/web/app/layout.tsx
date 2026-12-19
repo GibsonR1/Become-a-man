@@ -1,6 +1,22 @@
+import { ThemeProvider } from "@bam/ui";
+import { color } from "@bam/ui/tokens";
 import type { Metadata, Viewport } from "next";
+import { Inter, Oswald } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
+
+const oswald = Oswald({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  display: "swap",
+  variable: "--font-oswald",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -12,15 +28,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Dark first: until the design tokens arrive (Part 03), let the browser render its own
-  // dark or light defaults to match the visitor's system setting.
-  colorScheme: "dark light",
+  // Dark is the default theme; ThemeProvider updates this when a member picks light.
+  themeColor: color.dark.bg,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    // next-themes sets data-theme on <html> before first paint, so React must not warn about it.
+    <html lang="en" className={`${oswald.variable} ${inter.variable}`} suppressHydrationWarning>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

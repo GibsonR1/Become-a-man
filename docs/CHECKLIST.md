@@ -83,21 +83,21 @@ Verification:
 
 Tasks:
 
-- [ ] 03.1 Write the token source
-- [ ] 03.2 Generate theme.css and set up Tailwind v4 (replaces the interim `app/globals.css` system colours from Part 02)
-- [ ] 03.3 Load the fonts
-- [ ] 03.4 Theme switching (includes the Part 01 follow-ups: `color-scheme` per theme and `viewport.themeColor`)
-- [ ] 03.5 Add the hooks
-- [ ] 03.6 Emblem, logo and icons (replaces the interim `app/icon.svg` from Part 01)
-- [ ] 03.7 Build /styleguide v1
-- [ ] 03.8 Forbid raw colour values
+- [x] 03.1 Write the token source
+- [x] 03.2 Generate theme.css and set up Tailwind v4 (replaces the interim `app/globals.css` system colours from Part 02)
+- [x] 03.3 Load the fonts
+- [x] 03.4 Theme switching (includes the Part 01 follow-ups: `color-scheme` per theme and `viewport.themeColor`)
+- [x] 03.5 Add the hooks
+- [x] 03.6 Emblem, logo and icons (replaces the interim `app/icon.svg` from Part 01)
+- [x] 03.7 Build /styleguide v1
+- [x] 03.8 Forbid raw colour values
 
 Verification:
 
-- [ ] 03.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
-- [ ] 03.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
-- [ ] 03.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
-- [ ] 03.R Report `docs/reports/part-03-report.md` written, PROGRESS.md entry added, commit `Part 03: Design tokens, fonts and theme` pushed
+- [x] 03.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
+- [x] 03.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
+- [x] 03.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
+- [x] 03.R Report `docs/reports/part-03-report.md` written, PROGRESS.md entry added, commit `Part 03: Design tokens, fonts and theme` pushed
 
 **Definition of done:** every box above is ticked in one final run, with no failing or skipped check.
 
