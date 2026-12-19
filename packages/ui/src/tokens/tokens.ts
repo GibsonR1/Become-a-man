@@ -120,6 +120,36 @@ export const CONTRAST_MINIMUM: Readonly<Partial<Record<ColorRole, number>>> = {
   "border-input": 3, // form control boundaries
 };
 
+/**
+ * shadcn/ui colour names mapped onto our roles, so a component added with the shadcn CLI
+ * works without new colours. Only names that do not clash with ours are aliased: shadcn's
+ * own `accent` (a hover background) and `border` mean something else here, so ours win.
+ * Our components use our role names; these aliases exist for pasted shadcn code.
+ */
+export const shadcnAliases = {
+  background: "bg",
+  foreground: "text",
+  card: "surface",
+  "card-foreground": "text",
+  popover: "surface-raised",
+  "popover-foreground": "text",
+  primary: "accent",
+  "primary-foreground": "on-accent",
+  secondary: "surface-raised",
+  "secondary-foreground": "text",
+  muted: "surface-raised",
+  "muted-foreground": "text-muted",
+  destructive: "danger",
+  input: "border-input",
+  ring: "focus-ring",
+} as const satisfies Record<string, ColorRole>;
+
+/**
+ * Opacity of disabled controls. 0.7 keeps disabled button text at 3:1 or more against its
+ * fill in both themes (0.6 drops light primary buttons to 2.5:1); see tokens.test.ts.
+ */
+export const DISABLED_OPACITY = 0.7;
+
 /** §6.2. The CSS variables come from next/font in apps/web (Oswald and Inter). */
 export const font = {
   display: {

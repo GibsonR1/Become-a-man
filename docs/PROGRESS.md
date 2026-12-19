@@ -2,6 +2,21 @@
 
 Newest entry first. Each part adds a dated entry: what was done, the check results, anything fixed in an earlier part, and the next part.
 
+## 2026-12-19: Part 04: Form and basic primitives, done
+
+**Next: Part 05: Layout, overlay and feedback primitives** (`docs/prompts/part-05-primitives-overlays-feedback.md`).
+
+What was done: all 22 primitives from BUILD_PLAN §5.1 (buttons, links, inputs, FormField, select, combobox, checkbox, radio, switch, slider, rating scale, badge, avatar, tooltip, skeleton, spinner, kbd, visually hidden, skip link) on Radix and cmdk, restyled to tokens, each with component tests and a styleguide section with every variant and state.
+
+Checks (final run): `pnpm verify` passed all 7 steps: test 148/148, e2e 19/19 (a11y 6/6), audit 0 problems with knip clean. A full keyboard walk of the styleguide at 375 and 1280 px found a visible focus indicator on every stop. Report: `docs/reports/part-04-report.md`.
+
+Decisions to know about:
+- Q55: the shadcn registry host is blocked here, so components were written from shadcn's official GitHub sources; `components.json` is ready for the CLI.
+- Disabled controls use `aria-disabled` (still focusable) at 0.7 opacity, which keeps button text at 3:1 or more (tested).
+- The styleguide can force hover, focus and active states with `data-force-state`; Tailwind's own variants were extended for it.
+
+---
+
 ## 2026-12-19: Part 03: Design tokens, fonts and theme, done
 
 **Next: Part 04: Form and basic primitives** (`docs/prompts/part-04-primitives-forms.md`). Type "Continue" or "Start Part 4." to begin.

@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
-import { COLOR_ROLES, motion, radius, shadow, typeScale } from "../tokens/tokens";
+import { COLOR_ROLES, motion, radius, shadcnAliases, shadow, typeScale } from "../tokens/tokens";
 
 /**
  * tailwind-merge told about our tokens. Without this it cannot tell `text-body` (a size)
@@ -9,7 +9,7 @@ import { COLOR_ROLES, motion, radius, shadow, typeScale } from "../tokens/tokens
 const twMerge = extendTailwindMerge({
   override: {
     theme: {
-      color: [...COLOR_ROLES, "transparent", "current"],
+      color: [...COLOR_ROLES, ...Object.keys(shadcnAliases), "transparent", "current"],
       text: Object.keys(typeScale),
       radius: Object.keys(radius),
       shadow: Object.keys(shadow.dark),

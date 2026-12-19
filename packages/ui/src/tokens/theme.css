@@ -113,6 +113,22 @@
   --color-pillar-connection: var(--bam-color-pillar-connection);
   --color-pillar-mission: var(--bam-color-pillar-mission);
   --color-pillar-spirit: var(--bam-color-pillar-spirit);
+  /* shadcn/ui names, aliased to our roles (tokens.ts: shadcnAliases). */
+  --color-background: var(--bam-color-bg);
+  --color-foreground: var(--bam-color-text);
+  --color-card: var(--bam-color-surface);
+  --color-card-foreground: var(--bam-color-text);
+  --color-popover: var(--bam-color-surface-raised);
+  --color-popover-foreground: var(--bam-color-text);
+  --color-primary: var(--bam-color-accent);
+  --color-primary-foreground: var(--bam-color-on-accent);
+  --color-secondary: var(--bam-color-surface-raised);
+  --color-secondary-foreground: var(--bam-color-text);
+  --color-muted: var(--bam-color-surface-raised);
+  --color-muted-foreground: var(--bam-color-text-muted);
+  --color-destructive: var(--bam-color-danger);
+  --color-input: var(--bam-color-border-input);
+  --color-ring: var(--bam-color-focus-ring);
 
   --font-*: initial;
   --font-display: var(--font-oswald), "Arial Narrow", "Roboto Condensed", ui-sans-serif, sans-serif;

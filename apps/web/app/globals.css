@@ -7,6 +7,38 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
+/*
+ * Forced states for the styleguide: data-force-state="hover focus active" shows a state
+ * without the pointer or keyboard. Tailwind's own variants are extended, so every
+ * component supports it with no extra classes.
+ */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &[data-force-state~="hover"] {
+    @slot;
+  }
+}
+@custom-variant active {
+  &:active {
+    @slot;
+  }
+  &[data-force-state~="active"] {
+    @slot;
+  }
+}
+@custom-variant focus-visible {
+  &:focus-visible {
+    @slot;
+  }
+  &[data-force-state~="focus"] {
+    @slot;
+  }
+}
+
 /* Tabular figures for scores, timers and counts. */
 @utility numeric {
   font-variant-numeric: tabular-nums;
@@ -47,7 +79,8 @@
     @apply text-accent-text underline underline-offset-4;
   }
 
-  :focus-visible {
+  :focus-visible,
+  [data-force-state~="focus"] {
     outline: 2px solid var(--bam-color-focus-ring);
     outline-offset: 2px;
   }

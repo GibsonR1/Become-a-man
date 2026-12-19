@@ -1,3 +1,4 @@
+// Explicit exports. Each primitive is also importable on its own: @bam/ui/primitives/<Name>.
 export { Emblem, type EmblemProps } from "./brand/Emblem";
 export { EMBLEM_SHIELD_PATH, EMBLEM_STROKE_WIDTH, EMBLEM_VIEWBOX } from "./brand/emblem-geometry";
 export { PILLAR_ICONS } from "./brand/pillar-icons";
@@ -5,5 +6,33 @@ export { Wordmark, type WordmarkProps } from "./brand/Wordmark";
 export { useMediaQuery } from "./hooks/use-media-query";
 export { REDUCED_MOTION_QUERY, useReducedMotion } from "./hooks/use-reduced-motion";
 export { cn } from "./lib/cn";
+export { Avatar, initialsOf, type AvatarProps } from "./primitives/Avatar";
+export { Badge, type BadgeAppearance, type BadgeProps, type BadgeTone } from "./primitives/Badge";
+export {
+  Button,
+  buttonVariants,
+  type ButtonProps,
+  type ButtonSize,
+  type ButtonVariant,
+} from "./primitives/Button";
+export { Checkbox, type CheckboxProps } from "./primitives/Checkbox";
+export { Combobox, type ComboboxOption, type ComboboxProps } from "./primitives/Combobox";
+export { FormField, type FormFieldProps } from "./primitives/FormField";
+export { IconButton, type IconButtonProps } from "./primitives/IconButton";
+export { Input, type InputProps, type InputType } from "./primitives/Input";
+export { Kbd, type KbdProps } from "./primitives/Kbd";
+export { Label, type LabelProps } from "./primitives/Label";
+export { RadioGroup, type RadioGroupProps, type RadioOption } from "./primitives/RadioGroup";
+export { RatingScale, type RatingScaleProps } from "./primitives/RatingScale";
+export { Select, type SelectOption, type SelectProps } from "./primitives/Select";
+export { Skeleton, type SkeletonProps } from "./primitives/Skeleton";
+export { SkipLink, type SkipLinkProps } from "./primitives/SkipLink";
+export { Slider, type SliderMark, type SliderProps } from "./primitives/Slider";
+export { Spinner, type SpinnerProps } from "./primitives/Spinner";
+export { Switch, type SwitchProps } from "./primitives/Switch";
+export { Textarea, type TextareaProps } from "./primitives/Textarea";
+export { TextLink, type TextLinkProps } from "./primitives/TextLink";
 export { ThemeProvider, type ThemeProviderProps } from "./primitives/ThemeProvider";
 export { ThemeToggle, type ThemeToggleProps } from "./primitives/ThemeToggle";
+export { Tooltip, type TooltipProps } from "./primitives/Tooltip";
+export { VisuallyHidden, type VisuallyHiddenProps } from "./primitives/VisuallyHidden";

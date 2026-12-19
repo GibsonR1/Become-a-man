@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { isStyleguideEnabled } from "@/features/styleguide/access";
 import { ColorSection } from "@/features/styleguide/ColorSection";
+import { ActionsSection } from "@/features/styleguide/components/ActionsSection";
+import { DisplaySection } from "@/features/styleguide/components/DisplaySection";
+import { FormsSection } from "@/features/styleguide/components/FormsSection";
 import { MotionDemo } from "@/features/styleguide/MotionDemo";
 import {
   BrandSection,
@@ -31,6 +34,12 @@ const CONTENTS = [
   { id: "breakpoints", label: "Breakpoints" },
   { id: "icons", label: "Icons" },
   { id: "brand", label: "Brand" },
+  { id: "buttons", label: "Buttons" },
+  { id: "icon-buttons", label: "Icon buttons" },
+  { id: "links", label: "Links" },
+  { id: "inputs", label: "Text inputs" },
+  { id: "choices", label: "Choices" },
+  { id: "display", label: "Display" },
 ] as const;
 
 export default async function StyleguidePage() {
@@ -63,7 +72,7 @@ export default async function StyleguidePage() {
         </ul>
       </nav>
 
-      <main className="mt-6 space-y-12">
+      <main id="main" className="mt-6 space-y-12">
         <ColorSection />
         <TypeSection />
         <SpacingSection />
@@ -79,6 +88,9 @@ export default async function StyleguidePage() {
         <BreakpointSection />
         <IconSection />
         <BrandSection />
+        <ActionsSection />
+        <FormsSection />
+        <DisplaySection />
       </main>
     </div>
   );

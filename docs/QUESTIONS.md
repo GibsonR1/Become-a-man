@@ -351,3 +351,7 @@ The plan says a "Pro member with strong engagement gets an invite".
 ### Q54. Heading and button case. Decided in Part 01
 The web-design-guidelines skill prefers Title Case for headings and buttons. The plan's copy and every part prompt use sentence case ("Join free", "Try again", "Do the evening check-in").
 **Assumed:** **Sentence case** for headings, buttons and labels across the product, matching the calm, plain brand voice. Proper nouns (pillar names, ranks, program names) keep their capitals. Part 10's copy review checks this.
+
+### Q55. Where shadcn/ui components come from in this environment. Decided in Part 04
+The shadcn CLI fetches component source from `ui.shadcn.com`, which this cloud environment's network does not allow. The same open-source components are published in the shadcn-ui/ui GitHub repository, which is reachable.
+**Decided:** Components are written from the official shadcn/ui sources (`apps/v4/registry/new-york-v4/ui/*.tsx` at commit `b37b8de`), restyled to our tokens, in `packages/ui/src/primitives`. `components.json` files are in place in `packages/ui` and `apps/web`, so the CLI places components correctly once `ui.shadcn.com` is allowed. shadcn's colour names (`primary`, `ring`, `input` …) are aliases of our tokens, generated from `shadcnAliases` in tokens.ts.

@@ -32,6 +32,7 @@ exports[`tokens > matches the recorded token set (update deliberately with -u wh
     "border-input": 3,
     "steel": 3,
   },
+  "DISABLED_OPACITY": 0.7,
   "FLUID_RANGE_PX": {
     "max": 1280,
     "min": 375,
@@ -149,6 +150,23 @@ exports[`tokens > matches the recorded token set (update deliberately with -u wh
     "lg": "12px",
     "md": "8px",
     "sm": "4px",
+  },
+  "shadcnAliases": {
+    "background": "bg",
+    "card": "surface",
+    "card-foreground": "text",
+    "destructive": "danger",
+    "foreground": "text",
+    "input": "border-input",
+    "muted": "surface-raised",
+    "muted-foreground": "text-muted",
+    "popover": "surface-raised",
+    "popover-foreground": "text",
+    "primary": "accent",
+    "primary-foreground": "on-accent",
+    "ring": "focus-ring",
+    "secondary": "surface-raised",
+    "secondary-foreground": "text",
   },
   "shadow": {
     "dark": {

@@ -112,20 +112,20 @@ Verification:
 
 Tasks:
 
-- [ ] 04.1 Initialise shadcn for the monorepo
-- [ ] 04.2 Button and IconButton
-- [ ] 04.3 Text inputs and FormField
-- [ ] 04.4 Choice controls
-- [ ] 04.5 Display primitives
-- [ ] 04.6 Styleguide sections
-- [ ] 04.7 Export map
+- [x] 04.1 Initialise shadcn for the monorepo
+- [x] 04.2 Button and IconButton
+- [x] 04.3 Text inputs and FormField
+- [x] 04.4 Choice controls
+- [x] 04.5 Display primitives
+- [x] 04.6 Styleguide sections
+- [x] 04.7 Export map
 
 Verification:
 
-- [ ] 04.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
-- [ ] 04.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
-- [ ] 04.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
-- [ ] 04.R Report `docs/reports/part-04-report.md` written, PROGRESS.md entry added, commit `Part 04: Form and basic primitives` pushed
+- [x] 04.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
+- [x] 04.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
+- [x] 04.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
+- [x] 04.R Report `docs/reports/part-04-report.md` written, PROGRESS.md entry added, commit `Part 04: Form and basic primitives` pushed
 
 **Definition of done:** every box above is ticked in one final run, with no failing or skipped check.
 

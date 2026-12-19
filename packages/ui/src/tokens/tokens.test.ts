@@ -46,6 +46,38 @@ describe("tokens", () => {
     }
   });
 
+  it("keeps disabled button text at 3:1 or more at DISABLED_OPACITY", () => {
+    // A disabled control is drawn at DISABLED_OPACITY over the page, so fill and text both blend.
+    const blend = (fg: string, bg: string, alpha: number) => {
+      const channels = (hex: string) =>
+        [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
+      const [f, b] = [channels(fg), channels(bg)];
+      return `#${f
+        .map((c, i) =>
+          Math.round(alpha * c + (1 - alpha) * (b[i] ?? 0))
+            .toString(16)
+            .padStart(2, "0"),
+        )
+        .join("")}`;
+    };
+    for (const theme of ["dark", "light"] as const) {
+      const scale = tokens.color[theme];
+      const a = tokens.DISABLED_OPACITY;
+      const pairs: [string, string, string][] = [
+        ["primary", scale["on-accent"], scale.accent],
+        ["destructive", scale.bg, scale.danger],
+      ];
+      for (const [name, text, fill] of pairs) {
+        const ratio = contrastRatio(blend(text, scale.bg, a), blend(fill, scale.bg, a));
+        expect(ratio, `${theme} ${name}`).toBeGreaterThanOrEqual(3);
+      }
+      expect(
+        contrastRatio(blend(scale["steel-text"], scale.bg, a), scale.bg),
+        `${theme} secondary`,
+      ).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it("reserves Flame for streaks: Spirit uses Sunrise", () => {
     expect(tokens.pillarIcon.spirit).toBe("Sunrise");
     expect(Object.values(tokens.pillarIcon)).not.toContain("Flame");

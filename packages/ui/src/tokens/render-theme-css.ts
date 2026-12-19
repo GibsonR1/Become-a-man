@@ -6,6 +6,7 @@ import {
   font,
   motion,
   radius,
+  shadcnAliases,
   shadow,
   typeScale,
   zIndex,
@@ -78,6 +79,9 @@ export function renderThemeCss(): string {
   out.push("  --color-transparent: transparent;");
   out.push("  --color-current: currentColor;");
   for (const role of COLOR_ROLES) out.push(`  --color-${role}: var(--bam-color-${role});`);
+  out.push("  /* shadcn/ui names, aliased to our roles (tokens.ts: shadcnAliases). */");
+  for (const [alias, role] of Object.entries(shadcnAliases))
+    out.push(`  --color-${alias}: var(--bam-color-${role});`);
   out.push("");
   out.push("  --font-*: initial;");
   out.push(`  --font-display: var(${font.display.variable}), ${font.display.fallback};`);
