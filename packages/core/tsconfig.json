@@ -1,0 +1,4 @@
+{
+  "extends": "@bam/config/tsconfig/node-library.json",
+  "include": ["src"]
+}

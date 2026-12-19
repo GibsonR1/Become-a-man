@@ -68,6 +68,7 @@ Load Oswald (weights 500 and 600) and Inter (variable) with `next/font/google` i
 - Install next-themes 0.4.6. Create `packages/ui/src/primitives/ThemeProvider.tsx` that wraps it with `attribute="data-theme"`, `defaultTheme="dark"`, `enableSystem={false}` (dark first is a brand rule; the user can pick light), `storageKey={THEME_STORAGE_KEY}` and `disableTransitionOnChange`.
 - Create `ThemeToggle.tsx`: an icon button with the label "Switch to light theme" or "Switch to dark theme" and a Sun/Moon icon. Use it on the styleguide now; it moves into the shells in Part 09.
 - There must be no flash of the wrong theme on load. Verify it with a slow-network screenshot.
+- Follow-ups from the Part 01 review: replace Part 01's `viewport.colorScheme: "dark light"` in `app/layout.tsx` with `color-scheme` set per theme on `<html>` (dark or light), and add `viewport.themeColor` matching the `bg` token for each theme.
 
 ### 03.5 Add the hooks
 `packages/ui/src/hooks/use-reduced-motion.ts`, which wraps motion's `useReducedMotion` or uses a media query with a server-safe default of true, and `use-media-query.ts`. Both are tested.
@@ -75,7 +76,7 @@ Load Oswald (weights 500 and 600) and Inter (variable) with `next/font/google` i
 ### 03.6 Emblem, logo and icons
 - `packages/ui/src/brand/Emblem.tsx` is a shield monogram "BAM" as an inline SVG component with a `title` prop, using `currentColor` and an accent stroke.
 - `Wordmark.tsx` is "BECOME-A-MAN" in Oswald next to the emblem.
-- Export `app/icon.svg` from the emblem. `app/apple-icon.png` is generated with `next/og` `ImageResponse` in `app/apple-icon.tsx`.
+- Export `app/icon.svg` from the emblem, replacing the interim "B" monogram added in Part 01. `app/apple-icon.png` is generated with `next/og` `ImageResponse` in `app/apple-icon.tsx`.
 - Note in the report: "Logo is a replaceable draft (Q08)".
 
 ### 03.7 Build /styleguide v1

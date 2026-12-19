@@ -29,18 +29,18 @@ If a part has to be split, rename its tasks into `NNa`/`NNb` sections here and t
 
 Tasks:
 
-- [ ] 01.1 Create the root workspace
-- [ ] 01.2 Create packages/config
-- [ ] 01.3 Create packages/core, packages/db and packages/ui
-- [ ] 01.4 Create apps/web (Next.js 16 App Router)
-- [ ] 01.5 Wire the root scripts and docs
+- [x] 01.1 Create the root workspace
+- [x] 01.2 Create packages/config
+- [x] 01.3 Create packages/core, packages/db and packages/ui
+- [x] 01.4 Create apps/web (Next.js 16 App Router)
+- [x] 01.5 Wire the root scripts and docs
 
 Verification:
 
-- [ ] 01.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit (tests N/A until Part 02)
-- [ ] 01.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
-- [ ] 01.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
-- [ ] 01.R Report `docs/reports/part-01-report.md` written, PROGRESS.md entry added, commit `Part 01: Monorepo scaffold` pushed
+- [x] 01.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit (tests N/A until Part 02)
+- [x] 01.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
+- [x] 01.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
+- [x] 01.R Report `docs/reports/part-01-report.md` written, PROGRESS.md entry added, commit `Part 01: Monorepo scaffold` pushed
 
 **Definition of done:** every box above is ticked in one final run, with no failing or skipped check.
 
@@ -86,9 +86,9 @@ Tasks:
 - [ ] 03.1 Write the token source
 - [ ] 03.2 Generate theme.css and set up Tailwind v4
 - [ ] 03.3 Load the fonts
-- [ ] 03.4 Theme switching
+- [ ] 03.4 Theme switching (includes the Part 01 follow-ups: `color-scheme` per theme and `viewport.themeColor`)
 - [ ] 03.5 Add the hooks
-- [ ] 03.6 Emblem, logo and icons
+- [ ] 03.6 Emblem, logo and icons (replaces the interim `app/icon.svg` from Part 01)
 - [ ] 03.7 Build /styleguide v1
 - [ ] 03.8 Forbid raw colour values
 

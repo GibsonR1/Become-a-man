@@ -1,0 +1,29 @@
+{
+  "name": "@bam/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint --max-warnings=0 ."
+  },
+  "dependencies": {
+    "@bam/core": "workspace:*",
+    "@bam/db": "workspace:*",
+    "@bam/ui": "workspace:*",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@bam/config": "workspace:*",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "typescript": "6.0.3"
+  }
+}

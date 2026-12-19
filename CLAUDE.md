@@ -46,6 +46,7 @@ Turborepo + pnpm. Node 24 LTS. TypeScript 6.0.x strict (pinned below 6.1 for typ
 - Never skip, fake, weaken or delete a test to make it pass. No `.only` or `.skip`.
 - No silent placeholders. Unfinished work goes into `docs/CHECKLIST.md`, not hidden in code. Feature-flagged stubs are listed in the report.
 - Every new route goes into `e2e/utils/routes.ts`.
+- Next.js 16.5 APIs differ from older versions: check the version-matched docs in `apps/web/node_modules/next/dist/docs/` before using an API you are unsure of.
 - Keep commits small and named by part: `Part NN: <name>`.
 
 ## Design rules (spec: BUILD_PLAN §6)

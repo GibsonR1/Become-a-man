@@ -1,0 +1,22 @@
+{
+  "name": "become-a-man",
+  "private": true,
+  "description": "Become-A-Man: a men's training academy (web app, later mobile app) on Supabase.",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22.13 <27"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@bam/web",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@bam/config": "workspace:*",
+    "prettier": "3.10.3",
+    "turbo": "2.11.17"
+  }
+}

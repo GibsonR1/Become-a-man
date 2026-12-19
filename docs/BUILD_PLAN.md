@@ -57,7 +57,7 @@ Versions were checked against the npm registry and nodejs.org on 2026-12-18. Pin
 | End-to-end tests | Playwright | @playwright/test 1.66.x | Real-browser flows and screenshots |
 | Accessibility tests | @axe-core/playwright | 4.14.x | WCAG 2.2 AA scan on every page |
 | Database tests | pgTAP via `supabase test db` | n/a | Proves every RLS policy |
-| Lint and format | ESLint 10 flat config + typescript-eslint 8.76 + eslint-config-next 16.5 + eslint-plugin-jsx-a11y 6.10; Prettier 3.10 + prettier-plugin-tailwindcss 0.8 | see left | Plan |
+| Lint and format | ESLint 10 flat config + typescript-eslint 8.76 + @next/eslint-plugin-next 16.5 (core-web-vitals rules) + eslint-plugin-react 7.37 + eslint-plugin-react-hooks 7.1 + eslint-plugin-jsx-a11y 6.10 (strict); Prettier 3.10 + prettier-plugin-tailwindcss 0.8 | see left | Plan. ESLint 10 peer handling in Q52 |
 | Dead code | knip | 6.56.x | Finds unused files and exports for Check 2 |
 | Hosting | Vercel (web, cron), Supabase Cloud (database), EAS Build and Submit (apps) | n/a | Plan |
 | Mobile (Stage F) | Expo SDK 58, Expo Router, React Native 0.89 (as pinned by `expo install`), expo-widgets, expo-notifications, TanStack Query 5 + persist client, expo-sqlite | expo 58.1.x | Plan |

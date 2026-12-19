@@ -339,3 +339,15 @@ The plan says members get partners but doesn't describe messaging.
 ### Q51. Who gets invited to Forge. Open
 The plan says a "Pro member with strong engagement gets an invite".
 **Assumed:** "Strong engagement" means a streak of at least 30 days **and** the weekly review accepted 3 weeks in a row. The rule lives in `packages/core/src/growth/forge-invite.ts`.
+
+### Q52. ESLint 10 and the React lint plugins. Decided by the tooling (Part 01), so it needs no answer from Gibson
+`eslint-plugin-react` 7.37 and `eslint-plugin-jsx-a11y` 6.10 declare peer support only up to ESLint 9, and `eslint-config-next` 16.5 also pulls in `eslint-plugin-import`, which does the same. ESLint 9 is end-of-life ("no longer supported" on npm). A probe in Part 01 showed that the plugins run correctly on ESLint 10 once the React version is set explicitly (`settings.react.version: "detect"` calls an API ESLint 10 removed).
+**Decided:** Use **ESLint 10.17** (supported). In `packages/config/eslint/react.js`, read the React version from the linted package, and keep the two rules that call removed APIs (`react/forward-ref-uses-ref`, `react/jsx-filename-extension`) off. Widen only those two plugins' ESLint peer range with `overrides` (`:peer`) in `pnpm-workspace.yaml`. Take Next's rules from `@next/eslint-plugin-next` directly (its `recommended` + `core-web-vitals` rules, which is what `eslint-config-next` wraps), so `eslint-plugin-import` is not installed. Remove the overrides when the plugins declare ESLint 10 support.
+
+### Q53. Next.js Cache Components. Decided in Part 01; revisit at Part 59
+`create-next-app` 16.5 turns on `cacheComponents` and `partialPrefetching` by default. Neither is in the build plan, and Cache Components changes how every page may read cookies and request data (the mock persona cookies, sessions, `DATA_SOURCE`). The part prompts were not written for it.
+**Assumed:** Leave both **off** for now. Part 59 (performance) decides whether to turn them on, with the data layer and Suspense boundaries already in place.
+
+### Q54. Heading and button case. Decided in Part 01
+The web-design-guidelines skill prefers Title Case for headings and buttons. The plan's copy and every part prompt use sentence case ("Join free", "Try again", "Do the evening check-in").
+**Assumed:** **Sentence case** for headings, buttons and labels across the product, matching the calm, plain brand voice. Proper nouns (pillar names, ranks, program names) keep their capitals. Part 10's copy review checks this.

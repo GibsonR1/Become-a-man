@@ -2,6 +2,25 @@
 
 Newest entry first. Each part adds a dated entry: what was done, the check results, anything fixed in an earlier part, and the next part.
 
+## 2026-12-19: Part 01: Monorepo scaffold, done
+
+**Next: Part 02: Quality gates, testing and CI** (`docs/prompts/part-02-quality-gates.md`). Type "Continue" or "Start Part 2." to begin.
+
+What was done:
+- Turborepo + pnpm 12.30.1 workspace with `apps/web` (Next.js 16.5.3, React 19.3.1), `packages/core`, `packages/db`, `packages/ui` (one real export each) and `packages/config` (strict tsconfig bases, ESLint 10 flat configs, Prettier).
+- Holding page (`h1` "Become-A-Man", the mission line, the six pillars from `@bam/core`), plus not-found and error pages.
+- Root scripts, `.env.example`, `.gitignore`, `.nvmrc`, `.npmrc`, `.editorconfig`, README.
+
+Checks (final run): typecheck 4/4, lint 7/7 (0 warnings), format clean, build OK, peers clean, clean-copy frozen install OK. Unit, e2e and axe: N/A until Part 02. Screenshots at 375/768/1280 in dark and light, with no overflow and no console errors. Report: `docs/reports/part-01-report.md`.
+
+Decisions to know about:
+- Q52: ESLint 10 is kept; the React and jsx-a11y plugins run on it with an explicit React version, and their peer range is widened with pnpm `overrides`. Next rules come from `@next/eslint-plugin-next` directly instead of `eslint-config-next`.
+- Q53: Next's Cache Components (on by default in create-next-app 16.5) is left off until Part 59.
+- Q54: sentence case for headings and buttons.
+- `apps/web/AGENTS.md` is written by `next dev` (version-matched Next docs pointer) and is committed; upgrade nudges are off.
+- An interim `app/icon.svg` stops a favicon 404; Part 03 (task 03.6) replaces it. Part 03 task 03.4 also picks up `color-scheme` per theme and `themeColor`.
+- Turbo and Next telemetry are turned off in this container (machine setting only).
+
 ---
 
 ## 2026-12-18: Planning complete
