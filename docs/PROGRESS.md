@@ -2,6 +2,21 @@
 
 Newest entry first. Each part adds a dated entry: what was done, the check results, anything fixed in an earlier part, and the next part.
 
+## 2026-12-19: Part 05: Layout, overlay and feedback primitives, done
+
+**Next: Part 06: Progress and gamification patterns** (`docs/prompts/part-06-patterns-progress-gamification.md`). Type "Continue" or "Start Part 6." to begin.
+
+What was done: every component in BUILD_PLAN §5.2: Card, Container/Stack/Grid, Separator, PageHeader, Dialog and ConfirmDialog, Sheet, DropdownMenu, Popover, Tabs, Accordion, Pagination, Toasts with `notify` (mounted in the root layout), Alert with the crisis tone, ProgressBar, EmptyState/ErrorState/LoadingState, Table and DataTable. Each has component tests and a styleguide section; a new States section shows loading, empty and error side by side.
+
+Checks (final run): `pnpm verify` passed all 7 steps: test 202/202, e2e 28/28 (a11y 8/8, including scans with each overlay open in both themes), audit 0 problems with knip clean. Screenshots of the open dialog and bottom sheet at 375 and 1280 in both themes are in the key set. Report: `docs/reports/part-05-report.md`.
+
+Decisions to know about:
+- Use `notify.success / info / error / xp` for toasts; errors stay until dismissed.
+- The crisis Alert is never dismissible and never animates; links inside it use its text colour.
+- Open-overlay a11y scans cover the overlay itself (Radix hides the rest of the page while a modal is open).
+
+---
+
 ## 2026-12-19: Part 04: Form and basic primitives, done
 
 **Next: Part 05: Layout, overlay and feedback primitives** (`docs/prompts/part-05-primitives-overlays-feedback.md`).

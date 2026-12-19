@@ -6,7 +6,11 @@ import { isStyleguideEnabled } from "@/features/styleguide/access";
 import { ColorSection } from "@/features/styleguide/ColorSection";
 import { ActionsSection } from "@/features/styleguide/components/ActionsSection";
 import { DisplaySection } from "@/features/styleguide/components/DisplaySection";
+import { FeedbackSection } from "@/features/styleguide/components/FeedbackSection";
 import { FormsSection } from "@/features/styleguide/components/FormsSection";
+import { OverlaysSection } from "@/features/styleguide/components/OverlaysSection";
+import { StatesSection } from "@/features/styleguide/components/StatesSection";
+import { SurfacesSection } from "@/features/styleguide/components/SurfacesSection";
 import { MotionDemo } from "@/features/styleguide/MotionDemo";
 import {
   BrandSection,
@@ -40,6 +44,11 @@ const CONTENTS = [
   { id: "inputs", label: "Text inputs" },
   { id: "choices", label: "Choices" },
   { id: "display", label: "Display" },
+  { id: "surfaces", label: "Surfaces" },
+  { id: "overlays", label: "Overlays" },
+  { id: "in-place", label: "Tabs and more" },
+  { id: "feedback", label: "Feedback" },
+  { id: "states", label: "States" },
 ] as const;
 
 export default async function StyleguidePage() {
@@ -91,6 +100,10 @@ export default async function StyleguidePage() {
         <ActionsSection />
         <FormsSection />
         <DisplaySection />
+        <SurfacesSection />
+        <OverlaysSection />
+        <FeedbackSection />
+        <StatesSection />
       </main>
     </div>
   );

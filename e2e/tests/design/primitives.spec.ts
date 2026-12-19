@@ -154,7 +154,14 @@ test(
       const selector =
         "main button, main input:not([type=hidden]), main [role=slider], main a[href]";
       const found = [...document.querySelectorAll<HTMLElement>(selector)].filter((el) => {
-        if (el.tagName === "A" && el.closest("p")) return false;
+        // Inline links inside a sentence are exempt (WCAG 2.5.8): text sits right beside them.
+        const inSentence =
+          el.tagName === "A" &&
+          [...(el.parentElement?.childNodes ?? [])].some(
+            (node) =>
+              node.nodeType === Node.TEXT_NODE && (node.textContent ?? "").trim().length > 0,
+          );
+        if (inSentence) return false;
         const style = getComputedStyle(el);
         // Visually hidden (sr-only) controls have no pointer target until they appear; the skip
         // link is measured once focused in its own test.
@@ -181,8 +188,8 @@ test(
 
     const primary: Locator[] = [
       page.getByTestId("button-matrix").getByRole("button", { name: "Start today" }).first(),
-      page.getByRole("button", { name: "Add habit" }),
-      page.getByRole("button", { name: "Join free" }),
+      page.getByTestId("button-matrix").getByRole("button", { name: "Add habit" }),
+      page.getByTestId("button-matrix").getByRole("button", { name: "Join free" }),
       page.getByRole("button", { name: "Open settings" }),
       page.getByRole("combobox", { name: "Career path", exact: true }),
       page.getByRole("combobox", { name: /Role models/ }).first(),

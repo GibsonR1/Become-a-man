@@ -1,4 +1,4 @@
-import { ThemeProvider } from "@bam/ui";
+import { ThemeProvider, Toasts } from "@bam/ui";
 import { color } from "@bam/ui/tokens";
 import type { Metadata, Viewport } from "next";
 import { Inter, Oswald } from "next/font/google";
@@ -37,7 +37,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     // next-themes sets data-theme on <html> before first paint, so React must not warn about it.
     <html lang="en" className={`${oswald.variable} ${inter.variable}`} suppressHydrationWarning>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <Toasts />
+        </ThemeProvider>
       </body>
     </html>
   );

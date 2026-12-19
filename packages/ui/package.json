@@ -8,7 +8,8 @@
     "./primitives/*": "./src/primitives/*.tsx",
     "./lib/cn": "./src/lib/cn.ts",
     "./tokens": "./src/tokens/tokens.ts",
-    "./tokens/theme.css": "./src/tokens/theme.css"
+    "./tokens/theme.css": "./src/tokens/theme.css",
+    "./styles/motion.css": "./src/styles/motion.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p scripts",
@@ -38,6 +39,7 @@
     "lucide-react": "1.94.0",
     "next-themes": "0.4.6",
     "radix-ui": "1.9.1",
+    "sonner": "2.0.8",
     "tailwind-merge": "3.7.3"
   },
   "peerDependencies": {

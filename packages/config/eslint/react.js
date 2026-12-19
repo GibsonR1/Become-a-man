@@ -59,6 +59,12 @@ export const reactConfig = tseslint.config(
       // These two rules call context APIs that ESLint 10 removed; keep them off (Q52).
       "react/forward-ref-uses-ref": "off",
       "react/jsx-filename-extension": "off",
+      // Scrollable regions must be keyboard-reachable (axe scrollable-region-focusable, WCAG
+      // 2.1.1), so a tabIndex on role="region" is allowed alongside tab panels.
+      "jsx-a11y/no-noninteractive-tabindex": [
+        "error",
+        { tags: [], roles: ["tabpanel", "region"], allowExpressionValues: true },
+      ],
     },
   },
   {

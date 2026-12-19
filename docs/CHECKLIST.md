@@ -140,20 +140,20 @@ Verification:
 
 Tasks:
 
-- [ ] 05.1 Surfaces and layout helpers
-- [ ] 05.2 Overlays
-- [ ] 05.3 Navigation in place
-- [ ] 05.4 Feedback
-- [ ] 05.5 State components
-- [ ] 05.6 Table and DataTable
-- [ ] 05.7 Styleguide sections
+- [x] 05.1 Surfaces and layout helpers
+- [x] 05.2 Overlays
+- [x] 05.3 Navigation in place
+- [x] 05.4 Feedback
+- [x] 05.5 State components
+- [x] 05.6 Table and DataTable
+- [x] 05.7 Styleguide sections
 
 Verification:
 
-- [ ] 05.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
-- [ ] 05.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
-- [ ] 05.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
-- [ ] 05.R Report `docs/reports/part-05-report.md` written, PROGRESS.md entry added, commit `Part 05: Layout, overlay and feedback primitives` pushed
+- [x] 05.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
+- [x] 05.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
+- [x] 05.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
+- [x] 05.R Report `docs/reports/part-05-report.md` written, PROGRESS.md entry added, commit `Part 05: Layout, overlay and feedback primitives` pushed
 
 **Definition of done:** every box above is ticked in one final run, with no failing or skipped check.
 
@@ -1595,7 +1595,7 @@ Tasks:
 
 - [ ] 60.1 Automated sweep
 - [ ] 60.2 Keyboard
-- [ ] 60.3 Screen reader
+- [ ] 60.3 Screen reader (includes: confirm modals are announced correctly with Radix aria-hidden on the page; consider `inert`, from Part 05)
 - [ ] 60.4 Reflow and zoom
 - [ ] 60.5 Motion and colour
 - [ ] 60.6 Media and content

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@bam/ui/tokens/theme.css";
+@import "@bam/ui/styles/motion.css";
 
 @source "../../../packages/ui/src";
 

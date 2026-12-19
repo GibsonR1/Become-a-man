@@ -1,0 +1,81 @@
+/*
+ * Enter and exit motion for overlays (docs/BUILD_PLAN.md §6.4). Radix sets data-state
+ * open/closed and waits for these animations before unmounting.
+ * Under prefers-reduced-motion the app's global rule shortens every animation to nothing,
+ * so overlays then appear and disappear at once (no movement).
+ */
+@theme {
+  --animate-fade-in: bam-fade-in var(--duration-base) cubic-bezier(0.2, 0, 0, 1);
+  --animate-fade-out: bam-fade-out var(--duration-fast) cubic-bezier(0.4, 0, 1, 1);
+  --animate-pop-in: bam-pop-in var(--duration-base) cubic-bezier(0.2, 0, 0, 1);
+  --animate-pop-out: bam-pop-out var(--duration-fast) cubic-bezier(0.4, 0, 1, 1);
+  --animate-slide-in-right: bam-slide-in-right var(--duration-slow) cubic-bezier(0.2, 0, 0, 1);
+  --animate-slide-out-right: bam-slide-out-right var(--duration-base) cubic-bezier(0.4, 0, 1, 1);
+  --animate-slide-in-left: bam-slide-in-left var(--duration-slow) cubic-bezier(0.2, 0, 0, 1);
+  --animate-slide-out-left: bam-slide-out-left var(--duration-base) cubic-bezier(0.4, 0, 1, 1);
+  --animate-slide-in-bottom: bam-slide-in-bottom var(--duration-slow) cubic-bezier(0.2, 0, 0, 1);
+  --animate-slide-out-bottom: bam-slide-out-bottom var(--duration-base) cubic-bezier(0.4, 0, 1, 1);
+  --animate-progress-indeterminate: bam-progress-indeterminate 1.4s cubic-bezier(0.4, 0, 0.2, 1)
+    infinite;
+
+  @keyframes bam-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes bam-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes bam-pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+  @keyframes bam-pop-out {
+    to {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+  @keyframes bam-slide-in-right {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes bam-slide-out-right {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes bam-slide-in-left {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes bam-slide-out-left {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes bam-slide-in-bottom {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes bam-slide-out-bottom {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes bam-progress-indeterminate {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+}
