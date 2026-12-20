@@ -14,5 +14,8 @@
     "@bam/config": "workspace:*",
     "eslint": "10.17.0",
     "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
   }
 }

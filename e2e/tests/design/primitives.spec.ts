@@ -63,7 +63,7 @@ test("form controls work by keyboard alone", tag, async ({ page }) => {
   await expect(removeSeneca).toHaveCount(0);
 
   // Checkbox and switch with Space.
-  const letter = page.getByRole("checkbox", { name: "Send me the weekly letter" });
+  const letter = page.getByRole("checkbox", { name: "Send me the weekly letter", exact: true });
   await letter.focus();
   await page.keyboard.press("Space");
   await expect(letter).not.toBeChecked();

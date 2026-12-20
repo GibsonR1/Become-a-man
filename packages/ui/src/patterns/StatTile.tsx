@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, Minus, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "../lib/cn";
+import { AppLink } from "../primitives/AppLink";
 import { Skeleton } from "../primitives/Skeleton";
 
 export interface StatDelta {
@@ -93,9 +94,9 @@ export function StatTile({
   );
 
   return href ? (
-    <a href={href} className={box}>
+    <AppLink href={href} className={box}>
       {body}
-    </a>
+    </AppLink>
   ) : (
     <div className={box}>{body}</div>
   );

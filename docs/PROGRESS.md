@@ -2,6 +2,39 @@
 
 Newest entry first. Each part adds a dated entry: what was done, the check results, anything fixed in an earlier part, and the next part.
 
+## 2026-12-20: Part 07: Content and interaction patterns, done
+
+**Next: Part 08: Domain types and mock data layer** (`docs/prompts/part-08-domain-types-mock-data.md`). Type "Continue" or "Start Part 8." to begin.
+
+What was done:
+- Every remaining §5.3 pattern:
+  - learning cards
+  - MissionCard, HabitTick and HabitGrid (motion spring, off with reduced motion)
+  - TrackerRow, TimerDisplay and CalculatorResult
+  - ChatBubble with a safe markdown renderer, Composer, NextActionCard and CrisisPanel
+  - PricingCard, UpgradePrompt, LockedOverlay (inert) and UsageMeter
+  - VideoPlayer, Stepper, QuoteCard and ShareCard
+- Every §5.4 section except the shells (Part 09).
+- Each has component tests and a styleguide section with every state.
+- Added to core: tiers (Q14), levels (Q15) and `emailSchema`. Added to ui: `AppLink`/`LinkProvider`.
+- Added `content/charter/crisis-message.md` as a draft for Gibson.
+
+Checks (final run): `pnpm verify` passed all 7 steps.
+- test 353/353; e2e 41/41, including 7 new `@part07` tests and a11y 8/8
+- audit 0 problems, knip clean
+- focus walk over the new sections: 88 stops, all visible
+
+This was the last design-system part. The full styleguide review is in `docs/reports/part-07-report.md`.
+
+Decisions to know about:
+- Pattern links go through `AppLink`; Part 09 plugs in Next's `<Link>` (note on 09.1).
+- The chat bubble prop is `author`, not `role`.
+- Newsletter consent is a separate, optional checkbox.
+- The crisis panel inverts the theme for maximum contrast. Its helplines are Q25 samples until Part 08 moves them to core.
+- Fixed in Part 04: a keyboard test's checkbox locator is now `exact`, because the new consent label starts with the same words.
+
+---
+
 ## 2026-12-20: Part 06: Progress and gamification patterns, done
 
 **Next: Part 07: Content and interaction patterns** (`docs/prompts/part-07-patterns-content-interaction.md`). Type "Continue" or "Start Part 7." to begin.

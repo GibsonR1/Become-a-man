@@ -6,6 +6,13 @@ import { isStyleguideEnabled } from "@/features/styleguide/access";
 import { ColorSection } from "@/features/styleguide/ColorSection";
 import { ActionsSection } from "@/features/styleguide/components/ActionsSection";
 import { ChartsSection } from "@/features/styleguide/components/ChartsSection";
+import { ChatSection } from "@/features/styleguide/components/ChatSection";
+import { CommerceSection } from "@/features/styleguide/components/CommerceSection";
+import { DailySection } from "@/features/styleguide/components/DailySection";
+import { LearningSection } from "@/features/styleguide/components/LearningSection";
+import { MediaSection } from "@/features/styleguide/components/MediaSection";
+import { PageSectionsArea } from "@/features/styleguide/components/PageSectionsArea";
+import { ToolsSection } from "@/features/styleguide/components/ToolsSection";
 import { DisplaySection } from "@/features/styleguide/components/DisplaySection";
 import { FeedbackSection } from "@/features/styleguide/components/FeedbackSection";
 import { FormsSection } from "@/features/styleguide/components/FormsSection";
@@ -55,6 +62,13 @@ const CONTENTS = [
   { id: "progress", label: "Progress" },
   { id: "ranks", label: "Ranks and streaks" },
   { id: "charts", label: "Charts" },
+  { id: "learning", label: "Learning cards" },
+  { id: "daily", label: "Missions and habits" },
+  { id: "tools", label: "Trackers and tools" },
+  { id: "chat", label: "Chat" },
+  { id: "commerce", label: "Pricing and gating" },
+  { id: "media", label: "Media and quotes" },
+  { id: "sections", label: "Page sections" },
 ] as const;
 
 export default async function StyleguidePage() {
@@ -113,6 +127,13 @@ export default async function StyleguidePage() {
         <ProgressSection />
         <RanksSection />
         <ChartsSection />
+        <LearningSection />
+        <DailySection />
+        <ToolsSection />
+        <ChatSection />
+        <CommerceSection />
+        <MediaSection />
+        <PageSectionsArea />
       </main>
     </div>
   );

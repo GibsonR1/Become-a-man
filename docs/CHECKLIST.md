@@ -195,21 +195,21 @@ Verification:
 
 Tasks:
 
-- [ ] 07.1 Learning cards
-- [ ] 07.2 Missions and habits (includes: install `motion` 15.x for the habit-tick spring, moved from Part 06)
-- [ ] 07.3 Tracker row and timers
-- [ ] 07.4 Chat patterns
-- [ ] 07.5 Commerce and gating patterns
-- [ ] 07.6 Media, stepper, quote and share
-- [ ] 07.7 Page sections
-- [ ] 07.8 Styleguide sections
+- [x] 07.1 Learning cards
+- [x] 07.2 Missions and habits (includes: install `motion` 15.x for the habit-tick spring, moved from Part 06)
+- [x] 07.3 Tracker row and timers
+- [x] 07.4 Chat patterns
+- [x] 07.5 Commerce and gating patterns
+- [x] 07.6 Media, stepper, quote and share
+- [x] 07.7 Page sections
+- [x] 07.8 Styleguide sections
 
 Verification:
 
-- [ ] 07.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
-- [ ] 07.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
-- [ ] 07.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
-- [ ] 07.R Report `docs/reports/part-07-report.md` written, PROGRESS.md entry added, commit `Part 07: Content and interaction patterns` pushed
+- [x] 07.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
+- [x] 07.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
+- [x] 07.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
+- [x] 07.R Report `docs/reports/part-07-report.md` written, PROGRESS.md entry added, commit `Part 07: Content and interaction patterns` pushed
 
 **Definition of done:** every box above is ticked in one final run, with no failing or skipped check.
 
@@ -253,7 +253,7 @@ Verification:
 
 Tasks:
 
-- [ ] 09.1 Navigation config
+- [ ] 09.1 Navigation config (includes: wrap the app in `LinkProvider` with Next's `<Link>` so `AppLink` navigates on the client; from Part 07)
 - [ ] 09.2 Public layout
 - [ ] 09.3 AcademyShell
 - [ ] 09.4 AdminShell and the other layouts

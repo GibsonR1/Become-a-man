@@ -18,9 +18,16 @@
   /* Progress patterns (Part 06): the hexagon grows from its centre; a new badge glows. */
   --animate-hex-draw: bam-hex-draw var(--duration-celebrate) cubic-bezier(0.2, 0, 0, 1) both;
   --animate-badge-glow: bam-badge-glow 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  /* The coach's typing caret: one blink a second, static with reduced motion (Part 07). */
+  --animate-caret-blink: bam-caret-blink 1s steps(1, end) infinite;
   --animate-progress-indeterminate: bam-progress-indeterminate 1.4s cubic-bezier(0.4, 0, 0.2, 1)
     infinite;
 
+  @keyframes bam-caret-blink {
+    50% {
+      opacity: 0;
+    }
+  }
   @keyframes bam-hex-draw {
     from {
       opacity: 0;
