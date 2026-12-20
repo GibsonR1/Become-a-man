@@ -40,7 +40,7 @@ Do the tasks in order. The IDs match the checkboxes in `docs/CHECKLIST.md`; tick
 ### 08.1 Core constants
 In `packages/core/src/constants`:
 - **pillars.ts**: the six pillars with key, title, one-line description and topics, exactly as in the PLAN.md curriculum table.
-- **tracks.ts**: all 41 track definitions from the pillar table (slug, title, pillar, `freePreview` true for the 6 in Q02, `mvp` true for the 3 in Q02).
+- **tracks.ts**: all 34 track definitions from the pillar table (one per topic; the plan said 41, see Q56) (slug, title, pillar, `freePreview` true for the 6 in Q02, `mvp` true for the 3 in Q02).
 - **tiers.ts**: free, core, pro and forge, with labels from Q14 and prices from Q03.
 - **ranks.ts**: the six ranks with XP thresholds from Q04.
 - **trackers.ts**: the nine trackers from PLAN.md and their metrics and units.
@@ -79,7 +79,7 @@ In `packages/db/src/repositories`, write one interface per area, as listed in BU
 - `packages/db/src/mock/store.ts` is a typed in-memory store with `reset()`.
 - `mock/seed/*` holds deterministic seeds: a seeded PRNG (mulberry32 with a fixed seed), fixed UUIDs (v5 from names), and dates relative to an injectable "today".
 - Seed content:
-  - pillars, the 41 tracks and their levels
+  - pillars, the 34 tracks and their levels
   - **Foundation lessons for the 3 MVP tracks**: 5 lessons each, real titles and summaries in the brand voice, with the mission, tracker template and reflect prompt filled in. Bodies are Part 20 and Part 45 content.
   - metadata-only lessons for the other free tracks
   - the 7 programs with day outlines for the 7-Day Reset

@@ -11,23 +11,3 @@ export const CRISIS_DRAFT = {
     "If you are in immediate danger, call your local emergency number.",
   ],
 } as const;
-
-/** Sample helplines from docs/QUESTIONS.md Q25; Part 62 verifies every number before launch. */
-export const SAMPLE_HELPLINES = [
-  {
-    country: "United States",
-    name: "988 Suicide & Crisis Lifeline",
-    phone: "988",
-    tel: "988",
-    text: "Text 988",
-  },
-  { country: "United Kingdom and Ireland", name: "Samaritans", phone: "116 123", tel: "116123" },
-  { country: "Australia", name: "Lifeline", phone: "13 11 14", tel: "131114" },
-  {
-    country: "Canada",
-    name: "9-8-8 Suicide Crisis Helpline",
-    phone: "988",
-    tel: "988",
-    text: "Text 988",
-  },
-] as const;

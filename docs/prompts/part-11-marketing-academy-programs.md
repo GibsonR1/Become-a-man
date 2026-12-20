@@ -69,7 +69,7 @@ Write the pillar "why it matters" copy and the program descriptions in `features
 Add a unique title and description per page, OG images (the generic one is fine), `Course` JSON-LD on track pages, and breadcrumbs (`nav aria-label="Breadcrumb"`) with BreadcrumbList JSON-LD.
 
 ## Acceptance criteria
-1. `/academy` lists all six pillars and all 41 tracks from PLAN.md, with the 6 Q02 free tracks badged Free.
+1. `/academy` lists all six pillars and all 34 tracks from PLAN.md (Q56), with the 6 Q02 free tracks badged Free.
 2. Every pillar and track URL is statically generated. Unknown slugs return 404 (e2e).
 3. Track pages show three levels and lesson titles, and no lesson body text (e2e asserts that the lesson summary is visible and the body is absent).
 4. The 7 programs are listed. The 7-Day Reset shows "Start free", and the others show their tier.
@@ -122,7 +122,7 @@ Routes for this part: /academy, /academy/[pillar], /academy/[pillar]/[track], /p
 - Regression: the full suite from Check 1 still passes after every fix.
 
 ### Part-specific checks
-- Check 2: a table in the report that maps each of the 41 tracks in PLAN.md to its URL and confirms it renders.
+- Check 2: a table in the report that maps each of the 34 tracks in PLAN.md to its URL and confirms it renders.
 
 ### Report
 Write `docs/reports/part-11-report.md` with:

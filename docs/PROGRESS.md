@@ -2,6 +2,35 @@
 
 Newest entry first. Each part adds a dated entry: what was done, the check results, anything fixed in an earlier part, and the next part.
 
+## 2026-12-20: Part 08a: Core domain types and business logic, done
+
+**Next: Part 08b: Repositories and mock data layer** (tasks 08.4–08.8 of `docs/prompts/part-08-domain-types-mock-data.md`).
+
+Part 08 was split in two (too big for one session; see CHECKLIST.md).
+
+What was done in `@bam/core`:
+- **Constants:** pillars, 34 tracks, tiers and prices, ranks, trackers, templates, programs, site config and 21 badges.
+- **Schemas:** Zod schemas and types for every §7 entity (50), plus 36 strict mutation inputs with the §11 caps.
+- **Business logic:**
+  - entitlements: `can`, `limitFor` and `canOpenLesson`
+  - Man Score scoring (Q31), XP and ranks (Q04)
+  - days and streaks in the member's time zone (Q30), and the feature-flag registry
+  - `ActionResult`, the crisis screen and the crisis helplines (Q25)
+
+Checks (final run): `pnpm verify` passed all 7 steps.
+- test 758/758, with core at 431 tests and 100% lines
+- e2e 41/41, a11y 8/8
+- audit 0 problems, knip clean
+
+Report: `docs/reports/part-08a-report.md`.
+
+Decisions to know about:
+- Q56 (decided): 34 tracks, one per PLAN.md topic. The plan's "41" was a miscount, and the prompts were corrected.
+- Q57 (open, for Gibson): tiers for the AI features the pricing table doesn't place.
+- The crisis screen errs toward showing help, and records rule ids only, never the text.
+
+---
+
 ## 2026-12-20: Part 07: Content and interaction patterns, done
 
 **Next: Part 08: Domain types and mock data layer** (`docs/prompts/part-08-domain-types-mock-data.md`). Type "Continue" or "Start Part 8." to begin.

@@ -1,9 +1,10 @@
 "use client";
 
+import { CRISIS_RESOURCES } from "@bam/core";
 import { Badge, ChatBubble, Composer, CrisisPanel, NextActionCard, notify } from "@bam/ui";
 import { useState } from "react";
 import { Section } from "../Section";
-import { CRISIS_DRAFT, SAMPLE_HELPLINES } from "./crisis-draft";
+import { CRISIS_DRAFT } from "./crisis-draft";
 import { Usage } from "./Usage";
 
 export function ChatSection() {
@@ -96,7 +97,7 @@ export function ChatSection() {
         </Badge>
       </h3>
       <Usage
-        use="Only when crisis signs are detected. Human-written text from content/charter/crisis-message.md; numbers are samples from Q25, verified in Part 62."
+        use="Only when crisis signs are detected. Human-written text from content/charter/crisis-message.md. Helplines come from @bam/core (Q25) and are verified in Part 62."
         avoid="Animation, a close button, or AI-written words here."
       />
       <CrisisPanel
@@ -104,7 +105,7 @@ export function ChatSection() {
         message={CRISIS_DRAFT.paragraphs.map((p) => (
           <p key={p}>{p}</p>
         ))}
-        resources={SAMPLE_HELPLINES}
+        resources={CRISIS_RESOURCES}
       />
     </Section>
   );

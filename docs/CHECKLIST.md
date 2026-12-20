@@ -222,11 +222,27 @@ Verification:
 - **BUILD_PLAN.md section:** §8 Mock data layer (all), §7 Data model (entities), §9 State and validation, §3 packages/core and packages/db
 - **Prompt:** [`docs/prompts/part-08-domain-types-mock-data.md`](prompts/part-08-domain-types-mock-data.md)
 
+Split on 2026-12-20 into 08a and 08b (too big for one session; CLAUDE.md). Each half has its own checks, report and commit. Prompt: the same file; 08a covers tasks 08.1–08.3, 08b covers 08.4–08.8.
+
+### Part 08a: Core domain (constants, schemas, business logic)
+
 Tasks:
 
-- [ ] 08.1 Core constants
-- [ ] 08.2 Domain schemas
-- [ ] 08.3 Business logic in core
+- [x] 08.1 Core constants
+- [x] 08.2 Domain schemas
+- [x] 08.3 Business logic in core
+
+Verification:
+
+- [x] 08a.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
+- [x] 08a.C2 Check 2 (spec audit) passes: tasks 08.1–08.3 and acceptance criteria 1, 2, 3, 7 and 10 PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
+- [x] 08a.C3 Check 3 (experience audit) passes: no screens in 08a; full regression green and the styleguide unchanged apart from intended data sources
+- [x] 08a.R Report `docs/reports/part-08a-report.md` written, PROGRESS.md entry added, commit `Part 08a: Core domain types and business logic` pushed
+
+### Part 08b: Repositories, mock data source and session
+
+Tasks:
+
 - [ ] 08.4 Repository interfaces
 - [ ] 08.5 Mock store and seeds
 - [ ] 08.6 Personas and scenarios
@@ -235,10 +251,10 @@ Tasks:
 
 Verification:
 
-- [ ] 08.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
-- [ ] 08.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
-- [ ] 08.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
-- [ ] 08.R Report `docs/reports/part-08-report.md` written, PROGRESS.md entry added, commit `Part 08: Domain types and mock data layer` pushed
+- [ ] 08b.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, contract tests, build, e2e, axe, code audit
+- [ ] 08b.C2 Check 2 (spec audit) passes: tasks 08.4–08.8 and acceptance criteria 4, 5, 6, 8 and 9 PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
+- [ ] 08b.C3 Check 3 (experience audit) passes: the persona summary script output is in the report for Gibson; full regression green
+- [ ] 08b.R Report `docs/reports/part-08b-report.md` written, PROGRESS.md entry added, commit `Part 08b: Repositories and mock data layer` pushed
 
 **Definition of done:** every box above is ticked in one final run, with no failing or skipped check.
 
@@ -2017,7 +2033,7 @@ Every feature, page, tool, tracker, template, AI feature, flow, tier rule, widge
 | PLAN.md item | First (mock / UI) | Live (backend) |
 | --- | --- | --- |
 | Six pillars (Mind, Strength, Character, Connection, Mission, Spirit) | 08.1, 11.1, 19.2 | 42.1, 45.2 |
-| All 41 tracks under the pillars (Pillar → Track → Level → Lesson) | 08.5, 11.2, 11.3, 19.3 | 42.1, 45.2 |
+| All 34 tracks under the pillars (Pillar → Track → Level → Lesson) | 08.5, 11.2, 11.3, 19.3 | 42.1, 45.2 |
 | Three levels per track: Foundation, Builder, Master | 19.4 | 42.1, 51.2 |
 | Master level: case studies, live calls, mentor-reviewed work (shown as level content and status) | 19.4 | 45.2 (mentor review workflow: see Deferred) |
 | Five-part lesson: Learn, Understand, Apply, Track, Reflect | 20.1, 20.3, 20.4 | 45.3 |

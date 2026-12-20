@@ -1,6 +1,6 @@
 /**
- * The six ranks, lowest first (docs/PLAN.md → "Engagement and gamification"; names from
- * docs/QUESTIONS.md Q04). XP thresholds and rules live with the XP logic (Part 08), not here.
+ * The six ranks, lowest first (docs/PLAN.md → "Engagement and gamification"; names and XP
+ * thresholds from docs/QUESTIONS.md Q04).
  */
 export const RANK_KEYS = [
   "recruit",
@@ -21,4 +21,14 @@ export const RANK_NAMES: Readonly<Record<RankKey, string>> = {
   builder: "Builder",
   leader: "Leader",
   patriarch: "Patriarch",
+};
+
+/** XP needed to reach each rank (Q04). */
+export const RANK_THRESHOLDS: Readonly<Record<RankKey, number>> = {
+  recruit: 0,
+  initiate: 500,
+  warrior: 1500,
+  builder: 4000,
+  leader: 9000,
+  patriarch: 18000,
 };

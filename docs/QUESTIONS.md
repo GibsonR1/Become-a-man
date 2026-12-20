@@ -355,3 +355,14 @@ The web-design-guidelines skill prefers Title Case for headings and buttons. The
 ### Q55. Where shadcn/ui components come from in this environment. Decided in Part 04
 The shadcn CLI fetches component source from `ui.shadcn.com`, which this cloud environment's network does not allow. The same open-source components are published in the shadcn-ui/ui GitHub repository, which is reachable.
 **Decided:** Components are written from the official shadcn/ui sources (`apps/v4/registry/new-york-v4/ui/*.tsx` at commit `b37b8de`), restyled to our tokens, in `packages/ui/src/primitives`. `components.json` files are in place in `packages/ui` and `apps/web`, so the CLI places components correctly once `ui.shadcn.com` is allowed. shadcn's colour names (`primary`, `ring`, `input` …) are aliases of our tokens, generated from `shadcnAliases` in tokens.ts.
+
+### Q56. How many tracks there are. Decided in Part 08a
+The planning docs said "41 tracks", but the PLAN.md pillar table lists 34 topics (Mind 6, Strength 5, Character 6, Connection 7, Mission 6, Spirit 4), and each topic is one track.
+**Decided:** 34 tracks, one per topic, in `packages/core/src/constants/tracks.ts`. The Part 08 and Part 11 prompts and the coverage table were corrected. If Gibson wants a topic split in two (for example "Testosterone, sleep and nutrition"), it is a one-line change there.
+
+### Q57. Tiers for the AI features the pricing table doesn't place. Open
+The Business model table places the coach chat (all tiers, with limits), the Scenario Simulator and Journal Insights (Pro) and human review (Forge), but not the other AI features.
+**Assumed** (in `packages/core/src/entitlements/features.ts`):
+- **Free:** the plan generator (the onboarding plan reveal), the daily briefing and Ask the Library. Each counts against the coach message limit where it calls the AI.
+- **Core:** the weekly review and the Manipulation Detector.
+- **Pro:** the Scenario Simulator and Journal Insights (from the table).
