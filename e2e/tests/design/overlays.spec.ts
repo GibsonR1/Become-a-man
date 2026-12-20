@@ -168,10 +168,13 @@ for (const theme of ["dark", "light"] as const) {
       }
       await page.getByRole("button", { name: "Habit actions" }).click();
       await expect(page.getByRole("menu")).toBeVisible();
+      // Scan after the fade-in: mid-animation colours are not the real ones (CI caught 4.33:1).
+      await settled(page, "[role=menu]");
       await expectNoA11yViolations(page, { include: ["[role=menu]"] });
       await page.keyboard.press("Escape");
       await page.getByRole("button", { name: "How XP works" }).click();
       await expect(page.getByRole("dialog", { name: "How XP works" })).toBeVisible();
+      await settled(page, "[role=dialog]");
       await expectNoA11yViolations(page);
     },
   );

@@ -25,6 +25,7 @@ Decisions to know about:
 - Import charts from `@bam/ui/patterns/MetricChart`; Recharts stays out of the root barrel.
 - The hexagon draw and badge glow are CSS keyframes. The `motion` library moves to Part 07 (habit-tick spring); noted on 07.2.
 - `scripts/screenshots.mjs` now refuses to run when its port is taken, and always stops its own server.
+- Fixed in Part 05: CI caught a flaky overlay axe test. The menu and popover scans now wait for their fade-in, as the dialog scans already did. Repeated runs pass.
 
 ---
 

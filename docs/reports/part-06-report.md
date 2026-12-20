@@ -46,6 +46,7 @@ The progress patterns from BUILD_PLAN §5.3 are in `packages/ui/src/patterns`. E
 - **0% ring invisible in light mode:** the ring track used `surface-raised`, which nearly vanishes on the light page. It now uses `border`.
 - **Mangled accessible name:** the table row header was "Connection(weakest)"; a separate space node fixes it.
 - **Wrong demo copy:** the pages-read summary said 655 pages; the data sums to 630. Corrected and checked by script.
+- **Flaky Part 05 a11y test, caught by CI:** the first push failed CI. The open-menu axe scan ran during the menu's fade-in on CI's slower runner, so axe measured in-between colours (4.33:1 on the destructive item; the settled colours pass). The dialog scans already waited for animations; the menu and popover scans now do too (`settled()` in `overlays.spec.ts`). The `@a11y` and `@part06` tests then passed 70/70 over five repeats with 4 workers, and CI passed on the follow-up commit.
 - **Screenshot script left a server running** after a failed browser launch, and the next run then shot the old server's build. `scripts/screenshots.mjs` now launches the browser inside its cleanup block, refuses to run if its port already answers, and tolerates an already-exited server.
 
 ## Check 1: Automated (final run)
