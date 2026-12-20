@@ -18,6 +18,7 @@
   --bam-color-on-accent: #0e0f11;
   --bam-color-accent-text: #d4a257;
   --bam-color-accent-hover: #c99a4e;
+  --bam-color-accent-graphic: #b8863b;
   --bam-color-steel: #6e8ba3;
   --bam-color-steel-text: #8fa9be;
   --bam-color-success: #6faf7f;
@@ -50,6 +51,7 @@
   --bam-color-on-accent: #16181b;
   --bam-color-accent-text: #8a6224;
   --bam-color-accent-hover: #c99a4e;
+  --bam-color-accent-graphic: #a2772f;
   --bam-color-steel: #4a6378;
   --bam-color-steel-text: #3e5567;
   --bam-color-success: #2f6b3e;
@@ -99,6 +101,7 @@
   --color-on-accent: var(--bam-color-on-accent);
   --color-accent-text: var(--bam-color-accent-text);
   --color-accent-hover: var(--bam-color-accent-hover);
+  --color-accent-graphic: var(--bam-color-accent-graphic);
   --color-steel: var(--bam-color-steel);
   --color-steel-text: var(--bam-color-steel-text);
   --color-success: var(--bam-color-success);

@@ -4,7 +4,7 @@ import { Progress as ProgressPrimitive } from "radix-ui";
 import { cn } from "../lib/cn";
 
 const TONE = {
-  accent: "bg-accent",
+  accent: "bg-accent-graphic",
   steel: "bg-steel",
   success: "bg-success",
   warning: "bg-warning",

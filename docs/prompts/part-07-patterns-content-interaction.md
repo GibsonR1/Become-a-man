@@ -24,7 +24,7 @@ Build the remaining patterns and the marketing page sections, so every Stage C s
 7. docs/reports/part-06-report.md
 
 ## Scope
-In scope: every remaining component in BUILD_PLAN §5.3 and §5.4, styleguide sections and tests.
+In scope: every remaining component in BUILD_PLAN §5.3 and §5.4, styleguide sections and tests. Install `motion` 15.x here for the habit-tick spring (moved from Part 06, which used CSS keyframes only).
 Out of scope: wiring to data, routes and shells. Real crisis copy is written by Gibson (Part 52); use the structure with the clearly labelled default text from `content/charter/crisis-message.md`, created here as a draft with a "Draft — Gibson to review" note in its frontmatter.
 
 ## Tasks

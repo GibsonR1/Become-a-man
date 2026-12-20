@@ -1,4 +1,4 @@
-import { PILLAR_KEYS } from "@bam/core";
+import { PILLAR_KEYS, PILLAR_NAMES } from "@bam/core";
 import { Emblem, PILLAR_ICONS, Wordmark } from "@bam/ui";
 import { breakpoints, motion, pillarIcon, radius, shadow, space, zIndex } from "@bam/ui/tokens";
 import { Section } from "./Section";
@@ -16,15 +16,6 @@ const SHADOW_CLASS: Record<keyof typeof shadow.dark, string> = {
   lg: "shadow-lg",
   popover: "shadow-popover",
 };
-const PILLAR_NAME = {
-  mind: "Mind",
-  strength: "Strength",
-  character: "Character",
-  connection: "Connection",
-  mission: "Mission",
-  spirit: "Spirit",
-} as const;
-
 export function SpacingSection() {
   return (
     <Section
@@ -154,7 +145,7 @@ export function IconSection() {
             >
               <Icon aria-hidden="true" className="size-6 text-accent-text" strokeWidth={1.75} />
               <span>
-                {PILLAR_NAME[key]}{" "}
+                {PILLAR_NAMES[key]}{" "}
                 <span className="block text-caption text-text-muted">{pillarIcon[key]}</span>
               </span>
             </li>

@@ -21,6 +21,7 @@ export const COLOR_ROLES = [
   "on-accent",
   "accent-text",
   "accent-hover",
+  "accent-graphic",
   "steel",
   "steel-text",
   "success",
@@ -53,6 +54,7 @@ export const color = {
     "on-accent": "#0E0F11",
     "accent-text": "#D4A257",
     "accent-hover": "#C99A4E",
+    "accent-graphic": "#B8863B",
     steel: "#6E8BA3",
     "steel-text": "#8FA9BE",
     success: "#6FAF7F",
@@ -80,6 +82,9 @@ export const color = {
     "accent-text": "#8A6224",
     // Lighter on hover so dark on-accent text stays above 4.5:1 (#A2772F gave 4.4:1).
     "accent-hover": "#C99A4E",
+    // Bronze for chart marks and progress fills, which need 3:1 (WCAG 1.4.11). The accent
+    // fill gives only 2.9:1 on the light page.
+    "accent-graphic": "#A2772F",
     steel: "#4A6378",
     "steel-text": "#3E5567",
     success: "#2F6B3E",
@@ -106,6 +111,7 @@ export const TEXT_COLOR_ROLES = [
   "text-muted",
   "text-subtle",
   "accent-text",
+  "accent-graphic",
   "steel",
   "steel-text",
   "success",
@@ -116,6 +122,7 @@ export const TEXT_COLOR_ROLES = [
 
 /** Minimum contrast for each role in TEXT_COLOR_ROLES: 4.5 unless listed here. */
 export const CONTRAST_MINIMUM: Readonly<Partial<Record<ColorRole, number>>> = {
+  "accent-graphic": 3, // chart marks and progress fills, not text
   steel: 3, // chart fills and secondary graphics, not text
   "border-input": 3, // form control boundaries
 };

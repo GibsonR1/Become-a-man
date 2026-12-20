@@ -1,5 +1,6 @@
 import { render, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { COLOR_ROLES } from "@bam/ui/tokens";
 import { ColorSection } from "./ColorSection";
 
 // docs/BUILD_PLAN.md §6.1: contrast on bg / surface / raised for every text token.
@@ -9,6 +10,7 @@ const PLAN_TABLE: Record<"dark" | "light", Record<string, [string, string, strin
     "text-muted": ["7.1", "6.3", "5.6"],
     "text-subtle": ["5.8", "5.2", "4.6"],
     "accent-text": ["8.3", "7.4", "6.6"],
+    "accent-graphic": ["5.9", "5.3", "4.7"],
     steel: ["5.4", "4.8", "4.3"],
     "steel-text": ["7.8", "7.0", "6.2"],
     success: ["7.4", "6.6", "5.9"],
@@ -21,6 +23,7 @@ const PLAN_TABLE: Record<"dark" | "light", Record<string, [string, string, strin
     "text-muted": ["7.1", "7.9", "6.6"],
     "text-subtle": ["4.9", "5.4", "4.6"],
     "accent-text": ["4.9", "5.5", "4.6"],
+    "accent-graphic": ["3.6", "4.0", "3.4"],
     steel: ["5.7", "6.3", "5.3"],
     "steel-text": ["7.0", "7.8", "6.5"],
     success: ["5.8", "6.4", "5.4"],
@@ -55,9 +58,9 @@ describe("ColorSection contrast column", () => {
     const { getByRole } = render(<ColorSection />);
     expect(
       within(getByRole("list", { name: "dark theme colours" })).getAllByRole("listitem"),
-    ).toHaveLength(24);
+    ).toHaveLength(COLOR_ROLES.length);
     expect(
       within(getByRole("list", { name: "light theme colours" })).getAllByRole("listitem"),
-    ).toHaveLength(24);
+    ).toHaveLength(COLOR_ROLES.length);
   });
 });

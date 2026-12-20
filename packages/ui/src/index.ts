@@ -81,3 +81,40 @@ export {
 export { Table, type TableProps } from "./primitives/Table";
 export { Tabs, type TabItem, type TabsProps } from "./primitives/Tabs";
 export { notify, Toasts, type NotifyOptions } from "./primitives/Toasts";
+
+// Progress and gamification patterns (Part 06). MetricChart (Recharts) is imported from
+// "@bam/ui/patterns/MetricChart" so pages without a chart never load the chart library.
+export { BadgeMedal, type BadgeMedalProps } from "./patterns/BadgeMedal";
+export { CHART_COLOR } from "./patterns/chart-colors";
+export {
+  HEXAGON_EMPTY_TEXT,
+  HexagonChart,
+  describeScores,
+  strongestPillars,
+  weakestPillars,
+  type HexagonChartProps,
+  type HexagonSize,
+  type PillarScores,
+} from "./patterns/HexagonChart";
+export { PillarChip, type PillarChipProps } from "./patterns/PillarChip";
+export { ProgressRing, type ProgressRingProps } from "./patterns/ProgressRing";
+export {
+  RankBadge,
+  rankInsignia,
+  type RankBadgeProps,
+  type RankBadgeState,
+} from "./patterns/RankBadge";
+export { StatTile, type StatDelta, type StatTileProps } from "./patterns/StatTile";
+export {
+  StreakFlame,
+  streakState,
+  type StreakFlameProps,
+  type StreakState,
+} from "./patterns/StreakFlame";
+export {
+  XPBar,
+  xpProgress,
+  type RankThreshold,
+  type XPBarProps,
+  type XPProgress,
+} from "./patterns/XPBar";

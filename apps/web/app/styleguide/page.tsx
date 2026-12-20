@@ -5,10 +5,13 @@ import { connection } from "next/server";
 import { isStyleguideEnabled } from "@/features/styleguide/access";
 import { ColorSection } from "@/features/styleguide/ColorSection";
 import { ActionsSection } from "@/features/styleguide/components/ActionsSection";
+import { ChartsSection } from "@/features/styleguide/components/ChartsSection";
 import { DisplaySection } from "@/features/styleguide/components/DisplaySection";
 import { FeedbackSection } from "@/features/styleguide/components/FeedbackSection";
 import { FormsSection } from "@/features/styleguide/components/FormsSection";
 import { OverlaysSection } from "@/features/styleguide/components/OverlaysSection";
+import { ProgressSection } from "@/features/styleguide/components/ProgressSection";
+import { RanksSection } from "@/features/styleguide/components/RanksSection";
 import { StatesSection } from "@/features/styleguide/components/StatesSection";
 import { SurfacesSection } from "@/features/styleguide/components/SurfacesSection";
 import { MotionDemo } from "@/features/styleguide/MotionDemo";
@@ -49,6 +52,9 @@ const CONTENTS = [
   { id: "in-place", label: "Tabs and more" },
   { id: "feedback", label: "Feedback" },
   { id: "states", label: "States" },
+  { id: "progress", label: "Progress" },
+  { id: "ranks", label: "Ranks and streaks" },
+  { id: "charts", label: "Charts" },
 ] as const;
 
 export default async function StyleguidePage() {
@@ -104,6 +110,9 @@ export default async function StyleguidePage() {
         <OverlaysSection />
         <FeedbackSection />
         <StatesSection />
+        <ProgressSection />
+        <RanksSection />
+        <ChartsSection />
       </main>
     </div>
   );

@@ -113,6 +113,16 @@ async function waitForServer(url) {
 let server;
 const baseURL = values["base-url"] ?? `http://localhost:${String(OWN_PORT)}`;
 if (!values["base-url"]) {
+  // A server left over from an earlier run would answer instead of the fresh build.
+  const stale = await fetch(baseURL).then(
+    () => true,
+    () => false,
+  );
+  if (stale) {
+    fail(
+      `port ${String(OWN_PORT)} is in use; stop the old server (pgrep -f next-server) and retry`,
+    );
+  }
   await run("pnpm", [
     "exec",
     "turbo",
@@ -131,7 +141,18 @@ if (!values["base-url"]) {
       env: { ...process.env, DATA_SOURCE: "mock", STYLEGUIDE_PUBLIC: "true" },
     },
   );
+  if (server.pid === undefined) fail("could not start the web server");
   await waitForServer(baseURL);
+}
+
+/** Stops the server this script started, if it is still running. */
+function stopServer() {
+  if (!server?.pid || server.exitCode !== null) return;
+  try {
+    process.kill(-server.pid, "SIGTERM");
+  } catch (error) {
+    if (!(error instanceof Error && "code" in error && error.code === "ESRCH")) throw error;
+  }
 }
 
 const outDir = join(ROOT, "docs", "reports", "screenshots", `part-${part}`);
@@ -140,13 +161,15 @@ await rm(join(outDir, "key"), { recursive: true, force: true });
 await mkdir(join(outDir, "full"), { recursive: true });
 await mkdir(join(outDir, "key"), { recursive: true });
 
-const executablePath = process.env.PW_CHROMIUM_PATH;
-const browser = await chromium.launch(executablePath ? { executablePath } : {});
 /** @type {{ shot: string, problem: string }[]} */
 const problems = [];
 const written = { full: 0, key: 0 };
+/** @type {import("@playwright/test").Browser | undefined} */
+let browser;
 
 try {
+  const executablePath = process.env.PW_CHROMIUM_PATH;
+  browser = await chromium.launch(executablePath ? { executablePath } : {});
   for (const route of routes) {
     const personas = list(values.personas) ?? route.personas ?? ["guest"];
     const scenarios = list(values.scenarios) ?? route.scenarios ?? ["default"];
@@ -210,8 +233,8 @@ try {
     }
   }
 } finally {
-  await browser.close();
-  if (server?.pid) process.kill(-server.pid, "SIGTERM");
+  await browser?.close();
+  stopServer();
 }
 
 await writeFile(join(outDir, "console.json"), `${JSON.stringify(problems, null, 2)}\n`);

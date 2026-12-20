@@ -2,6 +2,32 @@
 
 Newest entry first. Each part adds a dated entry: what was done, the check results, anything fixed in an earlier part, and the next part.
 
+## 2026-12-20: Part 06: Progress and gamification patterns, done
+
+**Next: Part 07: Content and interaction patterns** (`docs/prompts/part-07-patterns-content-interaction.md`). Type "Continue" or "Start Part 7." to begin.
+
+What was done: the progress patterns in `packages/ui/src/patterns`, each with component tests and a styleguide section showing every state:
+- HexagonChart: custom accessible SVG with a title, a description naming the strongest and weakest pillar, a table toggle, a dashed comparison and a legend; mini, md and lg sizes; an empty state.
+- ProgressRing, StatTile, RankBadge (six distinct emblems; current and locked), XPBar (thresholds from props), StreakFlame (active, at risk, broken), BadgeMedal and PillarChip.
+- LineChart30 and BarChart30 on Recharts 3.11.3, with keyboard tooltips and a "View data" table.
+
+Checks (final run): `pnpm verify` passed all 7 steps.
+- test 265/265; e2e 34/34, including 6 new `@part06` tests and a11y 8/8
+- audit 0 problems, knip clean
+- focus walk over the new sections: 15 stops, all with visible focus, at 375 and 1280 in both themes
+
+Report: `docs/reports/part-06-report.md`.
+
+Decisions to know about:
+- New colour token `accent-graphic` (dark #B8863B, light #A2772F) for chart marks, rank emblems and progress fills. The bronze fill was only 2.9:1 on the light page. BUILD_PLAN §6.1 is updated.
+- Fixed in Part 05: `ProgressBar`'s accent tone now uses `accent-graphic`, for the same reason. Its checks still pass.
+- `RANK_KEYS`, `RANK_NAMES` and `PILLAR_NAMES` are now in `@bam/core`; two duplicate pillar-name maps were removed.
+- Import charts from `@bam/ui/patterns/MetricChart`; Recharts stays out of the root barrel.
+- The hexagon draw and badge glow are CSS keyframes. The `motion` library moves to Part 07 (habit-tick spring); noted on 07.2.
+- `scripts/screenshots.mjs` now refuses to run when its port is taken, and always stops its own server.
+
+---
+
 ## 2026-12-19: Part 05: Layout, overlay and feedback primitives, done
 
 **Next: Part 06: Progress and gamification patterns** (`docs/prompts/part-06-patterns-progress-gamification.md`). Type "Continue" or "Start Part 6." to begin.

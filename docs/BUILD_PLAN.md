@@ -474,6 +474,7 @@ Contrast ratios are against bg / surface / raised, rounded to 1 decimal (four pl
 | `on-accent` | #0E0F11 | 5.95 on accent | #16181B | 5.5 on accent | text on bronze fills |
 | `accent-text` | #D4A257 | 8.3 / 7.4 / 6.6 | #8A6224 | 4.9 / 5.5 / 4.6 | bronze text and links, focus ring |
 | `accent-hover` | #C99A4E | 7.5 with on-accent | #C99A4E | 7.0 with on-accent | hover fill (light was #A2772F, which gave on-accent text only 4.4:1; corrected in Part 03) |
+| `accent-graphic` | #B8863B | 5.9 / 5.3 / 4.7 | #A2772F | 3.6 / 4.0 / 3.4 | bronze for chart marks, rank emblems and progress fills (3:1 minimum, WCAG 1.4.11); added in Part 06 because the accent fill is only 2.9:1 on the light page |
 | `steel` (chart fill) | #6E8BA3 | 5.4 / 4.8 / 4.3 | #4A6378 | 5.7 / 6.3 / 5.3 | charts, secondary graphics |
 | `steel-text` | #8FA9BE | 7.8 / 7.0 / 6.2 | #3E5567 | 7.0 / 7.8 / 6.5 | secondary actions text |
 | `success` | #6FAF7F | 7.4 / 6.6 / 5.9 | #2F6B3E | 5.8 / 6.4 / 5.4 | streak kept, done |

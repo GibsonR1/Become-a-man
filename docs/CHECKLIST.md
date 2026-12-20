@@ -168,19 +168,19 @@ Verification:
 
 Tasks:
 
-- [ ] 06.1 HexagonChart
-- [ ] 06.2 ProgressRing and StatTile
-- [ ] 06.3 Ranks and XP
-- [ ] 06.4 Streaks and badges
-- [ ] 06.5 MetricChart
-- [ ] 06.6 Styleguide sections
+- [x] 06.1 HexagonChart
+- [x] 06.2 ProgressRing and StatTile
+- [x] 06.3 Ranks and XP
+- [x] 06.4 Streaks and badges
+- [x] 06.5 MetricChart
+- [x] 06.6 Styleguide sections
 
 Verification:
 
-- [ ] 06.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
-- [ ] 06.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
-- [ ] 06.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
-- [ ] 06.R Report `docs/reports/part-06-report.md` written, PROGRESS.md entry added, commit `Part 06: Progress and gamification patterns` pushed
+- [x] 06.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
+- [x] 06.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
+- [x] 06.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
+- [x] 06.R Report `docs/reports/part-06-report.md` written, PROGRESS.md entry added, commit `Part 06: Progress and gamification patterns` pushed
 
 **Definition of done:** every box above is ticked in one final run, with no failing or skipped check.
 
@@ -196,7 +196,7 @@ Verification:
 Tasks:
 
 - [ ] 07.1 Learning cards
-- [ ] 07.2 Missions and habits
+- [ ] 07.2 Missions and habits (includes: install `motion` 15.x for the habit-tick spring, moved from Part 06)
 - [ ] 07.3 Tracker row and timers
 - [ ] 07.4 Chat patterns
 - [ ] 07.5 Commerce and gating patterns
@@ -468,7 +468,7 @@ Verification:
 Tasks:
 
 - [ ] 17.1 Load the dashboard data
-- [ ] 17.2 ManScoreCard
+- [ ] 17.2 ManScoreCard (includes: check the md hexagon at 375 px with real content, about 150 px wide with corner labels; from Part 06)
 - [ ] 17.3 TodayCard
 - [ ] 17.4 BriefingCard
 - [ ] 17.5 StreaksCard, ContinueLearningCard and RankCard
@@ -1568,7 +1568,7 @@ Verification:
 Tasks:
 
 - [ ] 59.1 Lighthouse CI
-- [ ] 59.2 Bundles
+- [ ] 59.2 Bundles (includes: measure Recharts on chart routes; it is kept out of the `@bam/ui` root barrel, from Part 06)
 - [ ] 59.3 Rendering and caching
 - [ ] 59.4 SEO
 - [ ] 59.5 Images and fonts

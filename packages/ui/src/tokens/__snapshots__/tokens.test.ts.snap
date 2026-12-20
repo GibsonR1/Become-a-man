@@ -13,6 +13,7 @@ exports[`tokens > matches the recorded token set (update deliberately with -u wh
     "on-accent",
     "accent-text",
     "accent-hover",
+    "accent-graphic",
     "steel",
     "steel-text",
     "success",
@@ -29,6 +30,7 @@ exports[`tokens > matches the recorded token set (update deliberately with -u wh
     "pillar-spirit",
   ],
   "CONTRAST_MINIMUM": {
+    "accent-graphic": 3,
     "border-input": 3,
     "steel": 3,
   },
@@ -42,6 +44,7 @@ exports[`tokens > matches the recorded token set (update deliberately with -u wh
     "text-muted",
     "text-subtle",
     "accent-text",
+    "accent-graphic",
     "steel",
     "steel-text",
     "success",
@@ -59,6 +62,7 @@ exports[`tokens > matches the recorded token set (update deliberately with -u wh
   "color": {
     "dark": {
       "accent": "#B8863B",
+      "accent-graphic": "#B8863B",
       "accent-hover": "#C99A4E",
       "accent-text": "#D4A257",
       "bg": "#0E0F11",
@@ -85,6 +89,7 @@ exports[`tokens > matches the recorded token set (update deliberately with -u wh
     },
     "light": {
       "accent": "#B8863B",
+      "accent-graphic": "#A2772F",
       "accent-hover": "#C99A4E",
       "accent-text": "#8A6224",
       "bg": "#F6F3EE",
