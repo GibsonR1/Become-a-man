@@ -2,6 +2,36 @@
 
 Newest entry first. Each part adds a dated entry: what was done, the check results, anything fixed in an earlier part, and the next part.
 
+## 2026-12-21: Part 08b: Repositories and mock data layer, done (Part 08 complete)
+
+**Next: Part 09: App shells and navigation** (`docs/prompts/part-09-app-shells-navigation.md`). Type "Continue" or "Start Part 9." to begin.
+
+What was done:
+- **Repositories (`packages/db`):** 25 repository interfaces and the `DataSource`, `DataError` and paging.
+- **Mock data source:**
+  - a deterministic seeded store: content, 34 tracks, 15 written MVP lessons, 7 programs, 41 library items, badges, challenges, squads and sample posts
+  - six consistent personas
+  - five scenarios
+  - schema validation and ownership checks
+  - a canned coach stream with crisis and limit paths
+- **Contract suites** for every area (`pnpm test:contract`).
+- **Web:** `getDataSource()` and the session helpers, a startup guard against mock data in production, dev routes (404 in production), and the e2e persona fixture.
+
+Checks (final run): `pnpm verify` passed all 7 steps.
+- test 916/916, including 47 contract tests
+- e2e 45/45
+- audit 0 problems, knip clean
+
+Report, with the persona summary for Gibson: `docs/reports/part-08b-report.md`.
+
+Decisions to know about:
+- Each browser or test gets its own mock store (`bam_mock_session` cookie), so e2e runs stay isolated even though the dev reset route is off in production builds.
+- Every repository method is truly async: errors are rejections, never synchronous throws (the contract suite caught this).
+- Admin reads never include journal, coach or memory content.
+- Fixed by the contract suite: seed timestamps could be later than "now", which mis-sorted new entries.
+
+---
+
 ## 2026-12-20: Part 08a: Core domain types and business logic, done
 
 **Next: Part 08b: Repositories and mock data layer** (tasks 08.4–08.8 of `docs/prompts/part-08-domain-types-mock-data.md`).

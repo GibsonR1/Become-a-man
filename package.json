@@ -17,6 +17,7 @@
     "test": "vitest run --coverage",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=html",
+    "test:contract": "vitest run --project contract",
     "e2e": "node scripts/run-e2e.mjs",
     "e2e:a11y": "node scripts/run-e2e.mjs --grep @a11y",
     "screenshots": "node scripts/screenshots.mjs",

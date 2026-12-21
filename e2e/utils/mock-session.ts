@@ -5,6 +5,8 @@
  */
 export const PERSONA_COOKIE = "bam_mock_persona";
 export const SCENARIO_COOKIE = "bam_mock_scenario";
+/** Each test gets its own server-side store, so tests never see each other's writes. */
+export const SESSION_COOKIE = "bam_mock_session";
 
 export type Persona = "new" | "free" | "core" | "pro" | "forge" | "admin";
 

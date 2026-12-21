@@ -243,18 +243,18 @@ Verification:
 
 Tasks:
 
-- [ ] 08.4 Repository interfaces
-- [ ] 08.5 Mock store and seeds
-- [ ] 08.6 Personas and scenarios
-- [ ] 08.7 Wire the data source and session into apps/web (includes: persona and scenario support in the e2e a11y sweep, so member and admin routes can be registered)
-- [ ] 08.8 Contract test suite
+- [x] 08.4 Repository interfaces
+- [x] 08.5 Mock store and seeds
+- [x] 08.6 Personas and scenarios
+- [x] 08.7 Wire the data source and session into apps/web (includes: persona and scenario support in the e2e a11y sweep, so member and admin routes can be registered)
+- [x] 08.8 Contract test suite
 
 Verification:
 
-- [ ] 08b.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, contract tests, build, e2e, axe, code audit
-- [ ] 08b.C2 Check 2 (spec audit) passes: tasks 08.4–08.8 and acceptance criteria 4, 5, 6, 8 and 9 PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
-- [ ] 08b.C3 Check 3 (experience audit) passes: the persona summary script output is in the report for Gibson; full regression green
-- [ ] 08b.R Report `docs/reports/part-08b-report.md` written, PROGRESS.md entry added, commit `Part 08b: Repositories and mock data layer` pushed
+- [x] 08b.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, contract tests, build, e2e, axe, code audit
+- [x] 08b.C2 Check 2 (spec audit) passes: tasks 08.4–08.8 and acceptance criteria 4, 5, 6, 8 and 9 PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
+- [x] 08b.C3 Check 3 (experience audit) passes: the persona summary script output is in the report for Gibson; full regression green
+- [x] 08b.R Report `docs/reports/part-08b-report.md` written, PROGRESS.md entry added, commit `Part 08b: Repositories and mock data layer` pushed
 
 **Definition of done:** every box above is ticked in one final run, with no failing or skipped check.
 
@@ -273,7 +273,7 @@ Tasks:
 - [ ] 09.2 Public layout
 - [ ] 09.3 AcademyShell
 - [ ] 09.4 AdminShell and the other layouts
-- [ ] 09.5 DevToolbar
+- [ ] 09.5 DevToolbar (includes: an e2e test that switching persona changes the signed-in member shown in the shell; the fixture and server-side switch are tested in Part 08b)
 - [ ] 09.6 Global states
 - [ ] 09.7 Section stubs and the route registry
 

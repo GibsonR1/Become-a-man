@@ -30,6 +30,16 @@ export default defineConfig({
           root: "./packages/db",
           environment: "node",
           include: ["src/**/*.test.ts"],
+          exclude: ["src/contract/**"],
+        },
+      },
+      {
+        // Repository contract suites (docs/BUILD_PLAN.md §8 point 10): `pnpm test:contract`.
+        test: {
+          name: "contract",
+          root: "./packages/db",
+          environment: "node",
+          include: ["src/contract/**/*.contract.test.ts"],
         },
       },
       {

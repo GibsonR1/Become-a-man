@@ -1,4 +1,8 @@
 {
   "extends": "@bam/config/tsconfig/node-library.json",
-  "include": ["src"]
+  "compilerOptions": {
+    // The mock data source runs on the server only and uses node:crypto for stable ids.
+    "types": ["node"]
+  },
+  "include": ["src", "scripts"]
 }
