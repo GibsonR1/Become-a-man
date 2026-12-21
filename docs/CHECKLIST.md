@@ -269,20 +269,20 @@ Verification:
 
 Tasks:
 
-- [ ] 09.1 Navigation config (includes: wrap the app in `LinkProvider` with Next's `<Link>` so `AppLink` navigates on the client; from Part 07)
-- [ ] 09.2 Public layout
-- [ ] 09.3 AcademyShell
-- [ ] 09.4 AdminShell and the other layouts
-- [ ] 09.5 DevToolbar (includes: an e2e test that switching persona changes the signed-in member shown in the shell; the fixture and server-side switch are tested in Part 08b)
-- [ ] 09.6 Global states
-- [ ] 09.7 Section stubs and the route registry
+- [x] 09.1 Navigation config (includes: wrap the app in `LinkProvider` with Next's `<Link>` so `AppLink` navigates on the client; from Part 07)
+- [x] 09.2 Public layout
+- [x] 09.3 AcademyShell
+- [x] 09.4 AdminShell and the other layouts
+- [x] 09.5 DevToolbar (includes: an e2e test that switching persona changes the signed-in member shown in the shell; the fixture and server-side switch are tested in Part 08b)
+- [x] 09.6 Global states
+- [x] 09.7 Section stubs and the route registry
 
 Verification:
 
-- [ ] 09.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
-- [ ] 09.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
-- [ ] 09.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
-- [ ] 09.R Report `docs/reports/part-09-report.md` written, PROGRESS.md entry added, commit `Part 09: App shells and navigation` pushed
+- [x] 09.C1 Check 1 (automated) passes: typecheck, lint, format, unit and component tests, build, e2e, axe, code audit
+- [x] 09.C2 Check 2 (spec audit) passes: every task and acceptance criterion PASS with evidence; no TODO, placeholders, `any` or `console.log`; knip clean
+- [x] 09.C3 Check 3 (experience audit) passes: 375/768/1280 in dark and light, keyboard, states, console, copy; full regression green
+- [x] 09.R Report `docs/reports/part-09-report.md` written, PROGRESS.md entry added, commit `Part 09: App shells and navigation` pushed
 
 **Definition of done:** every box above is ticked in one final run, with no failing or skipped check.
 
@@ -1196,7 +1196,7 @@ Tasks:
 - [ ] 44.3 OAuth providers
 - [ ] 44.4 Rate limits
 - [ ] 44.5 Roles
-- [ ] 44.6 Switch auth to Supabase
+- [ ] 44.6 Switch auth to Supabase (includes: `logOut()` in `apps/web/features/auth/actions.ts` signs out with Supabase; it throws outside mock mode until then; from Part 09)
 
 Verification:
 
@@ -1507,7 +1507,7 @@ Tasks:
 
 - [ ] 56.1 Templates
 - [ ] 56.2 Sending
-- [ ] 56.3 Leads and newsletter
+- [ ] 56.3 Leads and newsletter (includes: wire the site footer's newsletter `EmailCaptureForm` in `components/shells/SiteFooter.tsx`, which only reports success until then; from Part 09)
 - [ ] 56.4 Cron jobs
 - [ ] 56.5 Auth emails
 - [ ] 56.6 Unsubscribe

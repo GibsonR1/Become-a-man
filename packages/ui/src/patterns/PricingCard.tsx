@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import { cn } from "../lib/cn";
 import { AppLink } from "../primitives/AppLink";
 import { Badge } from "../primitives/Badge";
-import { buttonVariants } from "../primitives/Button";
+import { buttonVariants } from "../primitives/button-variants";
 import { formatPrice } from "./money";
 
 export type BillingInterval = "month" | "year";

@@ -49,6 +49,10 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* Sticky headers (64 px) and the mobile tab bar (56 px + safe area) never cover the
+       focused element or an anchor target (WCAG 2.4.11). */
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
   }
 
   body {

@@ -1,7 +1,7 @@
 import { TIER_FULL_NAMES, type TierKey } from "@bam/core";
 import { cn } from "../lib/cn";
 import { AppLink } from "../primitives/AppLink";
-import { buttonVariants } from "../primitives/Button";
+import { buttonVariants } from "../primitives/button-variants";
 
 export interface PricingTeaserTier {
   readonly tier: TierKey;

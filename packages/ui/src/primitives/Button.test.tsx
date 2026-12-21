@@ -2,7 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Plus } from "lucide-react";
 import { describe, expect, it, vi } from "vitest";
-import { Button, type ButtonVariant } from "./Button";
+import { Button } from "./Button";
+import type { ButtonVariant } from "./button-variants";
 
 describe("Button", () => {
   it.each<ButtonVariant>(["primary", "secondary", "ghost", "destructive", "link"])(

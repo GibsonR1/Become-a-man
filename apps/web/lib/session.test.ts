@@ -83,9 +83,13 @@ describe("session helpers (mock mode)", () => {
     expect((await requireAdmin()).role).toBe("admin");
   });
 
-  it("applies the scenario cookie", async () => {
+  it("applies the scenario cookie to data, while the session still reads", async () => {
     signIn("core", "error");
-    await expect(getSession()).rejects.toMatchObject({ code: "unavailable" });
+    expect((await getSession())?.userId).toBe(personaUserId("core"));
+    const ds = await getDataSource();
+    await expect(ds.habits.list(personaUserId("core"))).rejects.toMatchObject({
+      code: "unavailable",
+    });
   });
 
   it("refuses mock data in production", async () => {

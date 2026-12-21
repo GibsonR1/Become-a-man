@@ -11,9 +11,16 @@ export interface A11yScope {
   readonly exclude?: readonly string[];
 }
 
+/**
+ * Always left out: the mock-mode DevToolbar is a developer tool, not part of the product, and
+ * never renders in a production build (Part 09).
+ */
+const ALWAYS_EXCLUDED = ["[data-devtoolbar]"] as const;
+
 /** Run axe on the page and fail with a readable list of every violation. */
 export async function expectNoA11yViolations(page: Page, scope: A11yScope = {}): Promise<void> {
   let builder = new AxeBuilder({ page }).withTags([...WCAG_TAGS]);
+  for (const selector of ALWAYS_EXCLUDED) builder = builder.exclude(selector);
   for (const selector of scope.include ?? []) builder = builder.include(selector);
   for (const selector of scope.exclude ?? []) builder = builder.exclude(selector);
 

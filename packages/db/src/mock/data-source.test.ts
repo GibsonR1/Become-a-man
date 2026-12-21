@@ -41,9 +41,10 @@ describe("createMockDataSource scenarios", () => {
     expect((await ds.curriculum.pillars()).length).toBe(6);
   });
 
-  it("error: every call rejects with unavailable, including the coach stream", async () => {
+  it("error: every data call rejects with unavailable; the session still reads", async () => {
     const ds = createMockDataSource({ persona: "core", scenario: "error", today: TODAY });
     const userId = personaUserId("core");
+    expect((await ds.auth.getSession())?.userId).toBe(userId);
     await expect(ds.habits.list(userId)).rejects.toMatchObject({ code: "unavailable" });
     await expect(ds.curriculum.pillars()).rejects.toBeInstanceOf(DataError);
     await expect(collect(ds.coach.streamReply(userId, "x", "hi"))).rejects.toMatchObject({

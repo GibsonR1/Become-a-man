@@ -15,7 +15,7 @@ import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { chromium } from "@playwright/test";
-import { PERSONA_COOKIE, SCENARIO_COOKIE } from "../e2e/utils/mock-session.ts";
+import { PERSONA_COOKIE, SCENARIO_COOKIE, SESSION_COOKIE } from "../e2e/utils/mock-session.ts";
 import { THEME_STORAGE_KEY } from "../packages/core/src/constants/theme.ts";
 import { ROUTES, routeSlug } from "../e2e/utils/routes.ts";
 
@@ -163,6 +163,12 @@ await mkdir(join(outDir, "key"), { recursive: true });
 
 /** @type {{ shot: string, problem: string }[]} */
 const problems = [];
+/**
+ * Console errors the `error` scenario causes by design; listed in console.json, not failures.
+ * @type {{ shot: string, problem: string }[]}
+ */
+const expected = [];
+const SIMULATED_SERVER_ERROR = /Minified React error #441;/;
 const written = { full: 0, key: 0 };
 /** @type {import("@playwright/test").Browser | undefined} */
 let browser;
@@ -171,7 +177,10 @@ try {
   const executablePath = process.env.PW_CHROMIUM_PATH;
   browser = await chromium.launch(executablePath ? { executablePath } : {});
   for (const route of routes) {
-    const personas = list(values.personas) ?? route.personas ?? ["guest"];
+    // Member routes default to the core persona and admin routes to admin (as in the a11y sweep).
+    const fallback =
+      route.auth === "admin" ? ["admin"] : route.auth === "member" ? ["core"] : ["guest"];
+    const personas = list(values.personas) ?? route.personas ?? fallback;
     const scenarios = list(values.scenarios) ?? route.scenarios ?? ["default"];
     for (const persona of personas) {
       for (const scenario of scenarios) {
@@ -185,12 +194,18 @@ try {
               reducedMotion: "reduce",
             });
             /** @type {{ name: string, value: string, url: string }[]} */
-            const cookies = [];
+            const cookies = [
+              {
+                name: SESSION_COOKIE,
+                value: `shots-${shot.replace(/[^a-zA-Z0-9_-]/g, "-")}`.slice(0, 64),
+                url: baseURL,
+              },
+            ];
             if (persona !== "guest")
               cookies.push({ name: PERSONA_COOKIE, value: persona, url: baseURL });
             if (scenario !== "default")
               cookies.push({ name: SCENARIO_COOKIE, value: scenario, url: baseURL });
-            if (cookies.length > 0) await context.addCookies(cookies);
+            await context.addCookies(cookies);
             await context.addInitScript(
               ({ key, value }) => {
                 globalThis.localStorage.setItem(key, value);
@@ -200,8 +215,15 @@ try {
 
             const page = await context.newPage();
             page.on("console", (message) => {
-              if (message.type() === "error")
-                problems.push({ shot, problem: `console error: ${message.text()}` });
+              if (message.type() !== "error") return;
+              const text = message.text();
+              // The `error` scenario makes every data read fail on purpose, and React logs that
+              // server error in production builds as #441. Anything else still counts.
+              if (scenario === "error" && SIMULATED_SERVER_ERROR.test(text)) {
+                expected.push({ shot, problem: `console error: ${text}` });
+                return;
+              }
+              problems.push({ shot, problem: `console error: ${text}` });
             });
             page.on("pageerror", (error) => {
               problems.push({ shot, problem: `page error: ${error.message}` });
@@ -237,7 +259,10 @@ try {
   stopServer();
 }
 
-await writeFile(join(outDir, "console.json"), `${JSON.stringify(problems, null, 2)}\n`);
+await writeFile(
+  join(outDir, "console.json"),
+  `${JSON.stringify({ problems, expectedFromErrorScenario: expected }, null, 2)}\n`,
+);
 process.stdout.write(
   `screenshots: ${String(written.full)} PNG in ${join(outDir, "full")}, ${String(written.key)} JPEG in ${join(outDir, "key")}\n`,
 );

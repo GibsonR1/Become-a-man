@@ -1,9 +1,9 @@
 import { PILLAR_KEYS, PILLAR_NAMES } from "@bam/core";
 
-// Holding page until the marketing site is built (Parts 09 and 10).
+// Holding page until the Home page is built (Part 10). The layout supplies <main>.
 export default function HomePage() {
   return (
-    <main className="mx-auto max-w-prose px-4 py-12 md:px-6">
+    <div className="mx-auto max-w-prose px-4 py-12 md:px-6">
       <h1 translate="no">Become-A-Man</h1>
       <p className="mt-4 text-body-lg text-text-muted">
         A clear, practical path to become strong in body, mind, character, relationships, work and
@@ -15,6 +15,6 @@ export default function HomePage() {
           <li key={key}>{PILLAR_NAMES[key]}</li>
         ))}
       </ul>
-    </main>
+    </div>
   );
 }

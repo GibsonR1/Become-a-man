@@ -8,13 +8,8 @@ export { REDUCED_MOTION_QUERY, useReducedMotion } from "./hooks/use-reduced-moti
 export { cn } from "./lib/cn";
 export { Avatar, initialsOf, type AvatarProps } from "./primitives/Avatar";
 export { Badge, type BadgeAppearance, type BadgeProps, type BadgeTone } from "./primitives/Badge";
-export {
-  Button,
-  buttonVariants,
-  type ButtonProps,
-  type ButtonSize,
-  type ButtonVariant,
-} from "./primitives/Button";
+export { Button, type ButtonProps } from "./primitives/Button";
+export { buttonVariants, type ButtonSize, type ButtonVariant } from "./primitives/button-variants";
 export { Checkbox, type CheckboxProps } from "./primitives/Checkbox";
 export { Combobox, type ComboboxOption, type ComboboxProps } from "./primitives/Combobox";
 export { FormField, type FormFieldProps } from "./primitives/FormField";
@@ -203,3 +198,8 @@ export {
   type Testimonial,
   type TestimonialStripProps,
 } from "./sections/TestimonialStrip";
+export {
+  CommandPalette,
+  type CommandItem,
+  type CommandPaletteProps,
+} from "./primitives/CommandPalette";

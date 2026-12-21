@@ -37,6 +37,11 @@ const FLAG_LIST = [
   { key: "referrals", phase: 4, wired: false },
   { key: "share_cards", phase: 4, wired: false },
   { key: "admin", phase: 1, wired: false },
+  { key: "auth", phase: 1, wired: false },
+  { key: "profile", phase: 1, wired: false },
+  { key: "settings", phase: 1, wired: false },
+  { key: "marketing", phase: 1, wired: false },
+  { key: "repurpose", phase: 4, wired: false },
 ] as const satisfies readonly { key: string; phase: 1 | 2 | 3 | 4; wired: boolean }[];
 
 export type FlagKey = (typeof FLAG_LIST)[number]["key"];

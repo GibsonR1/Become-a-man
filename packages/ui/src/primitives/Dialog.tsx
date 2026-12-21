@@ -4,7 +4,8 @@ import { X } from "lucide-react";
 import { AlertDialog as AlertDialogPrimitive, Dialog as DialogPrimitive } from "radix-ui";
 import type { ReactElement, ReactNode } from "react";
 import { cn } from "../lib/cn";
-import { Button, buttonVariants } from "./Button";
+import { Button } from "./Button";
+import { buttonVariants } from "./button-variants";
 import { CLOSE_BUTTON, OVERLAY_BACKDROP, OVERLAY_PANEL } from "./overlay-styles";
 
 // Below 768 px the dialog sits full width at the bottom; from 768 px it is centred.

@@ -3,7 +3,7 @@ import { Check, Lock } from "lucide-react";
 import type { ReactElement } from "react";
 import { cn } from "../lib/cn";
 import { AppLink } from "../primitives/AppLink";
-import { buttonVariants } from "../primitives/Button";
+import { buttonVariants } from "../primitives/button-variants";
 import { Dialog } from "../primitives/Dialog";
 
 export interface UpgradePromptProps {

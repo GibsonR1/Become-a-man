@@ -160,7 +160,10 @@ export function createMockDataSource(options: MockDataSourceOptions): DataSource
         ? () => sleep(options.slowMs ?? 1500)
         : () => Promise.resolve();
   const wrapped = {} as Record<keyof DataSource, unknown>;
-  for (const key of Object.keys(source) as (keyof DataSource)[])
-    wrapped[key] = guard(source[key], before);
+  for (const key of Object.keys(source) as (keyof DataSource)[]) {
+    // Reading the session is a local cookie read in every mode: scenarios simulate slow or
+    // failing *data*, so the shell still renders and each section shows its own state.
+    wrapped[key] = guard(source[key], key === "auth" ? () => Promise.resolve() : before);
+  }
   return wrapped as DataSource;
 }

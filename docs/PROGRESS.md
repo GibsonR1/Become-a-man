@@ -2,6 +2,42 @@
 
 Newest entry first. Each part adds a dated entry: what was done, the check results, anything fixed in an earlier part, and the next part.
 
+## 2026-12-21: Part 09: App shells and navigation, done
+
+**Next: Part 10: Marketing: Home** (`docs/prompts/part-10-marketing-home.md`). Type "Continue" or "Start Part 10" to begin.
+
+What was done:
+- **One navigation config** (`features/navigation/nav.ts`) drives every menu, with `aria-current` on the active item.
+- **Public layout:** sticky SiteHeader (Join free goes to `/waitlist` or `/signup` by `LAUNCH_MODE`) and a mobile menu Sheet. SiteFooter with the newsletter form, pillars, academy and legal links.
+- **AcademyShell:**
+  - mobile: top bar plus a 5-item bottom tab bar with safe-area padding, and a More sheet
+  - desktop: a sidebar with rank and XP, collapse saved in a cookie
+  - a Ctrl K command palette for sections and library titles
+- **AdminShell**, the auth card layout and the onboarding layout (Exit asks first).
+- **DevToolbar** for personas and scenarios, mock mode only.
+- **Global states:** error, global error and not found. Every section has its own loading and error state.
+- **Stubs:** 30 stub pages behind the flag registry (404 in production). All 33 routes are registered with personas.
+
+Checks (final run): `pnpm verify` passed all 7 steps.
+- test 939/939
+- e2e 138/138, including 25 new `@part09` tests and the axe sweep of every route
+- audit 0 problems, knip clean
+- 66 screenshots plus 17 overlay and state shots, reviewed; 7 issues fixed
+
+Report: `docs/reports/part-09-report.md`.
+
+Decisions to know about (Gibson: please confirm the first):
+- **No root `app/loading.tsx`.** In Next 16 a root loading state starts streaming before the layout guards run, which turns guard 404s and redirects into 200 pages. Loading skeletons live inside each shell instead. This is a change from the Part 09 prompt, recorded in the report.
+- The `slow` and `error` scenarios affect data, not reading the session, so the shell stays up and each section shows its own state.
+- Error boundaries use Next 16's `retry()`, which re-fetches; `reset()` didn't recover from a failed server render.
+- `buttonVariants` and `ErrorState` moved to their own modules so server components can use them.
+
+Fixed in earlier parts:
+- The Part 01 smoke test now counts the six pillars inside `main` (the page has a header and footer now).
+- `ProgressBar` wraps its value under the label in narrow places (Part 04).
+
+---
+
 ## 2026-12-21: Part 08b: Repositories and mock data layer, done (Part 08 complete)
 
 **Next: Part 09: App shells and navigation** (`docs/prompts/part-09-app-shells-navigation.md`). Type "Continue" or "Start Part 9." to begin.

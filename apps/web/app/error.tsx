@@ -1,27 +1,31 @@
 "use client";
 
+import { ErrorState } from "@bam/ui";
+
 type ErrorPageProps = Readonly<{
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 }>;
 
-export default function ErrorPage({ error, reset }: ErrorPageProps) {
+/** The last-resort error page for anything without a closer error boundary. */
+export default function ErrorPage({ error, retry }: ErrorPageProps) {
   return (
-    <main className="mx-auto max-w-prose px-4 py-12 md:px-6">
-      <h1>Something went wrong</h1>
-      <p role="alert" className="mt-4 text-text-muted">
-        This page could not load. Try again, and if it keeps failing, come back later.
-      </p>
-      {error.digest ? (
-        <p className="mt-2 text-body-sm text-text-subtle">Error reference: {error.digest}</p>
-      ) : null}
-      <button
-        type="button"
-        onClick={reset}
-        className="mt-6 inline-flex min-h-11 items-center rounded-md bg-accent px-4 font-semibold text-on-accent hover:bg-accent-hover"
-      >
-        Try again
-      </button>
+    <main id="main" className="mx-auto max-w-prose px-4 md:px-6">
+      <ErrorState
+        variant="full-page"
+        title="Something went wrong"
+        body={
+          <>
+            This page couldn&apos;t load. Try again, and if it keeps failing, come back later.
+            {error.digest ? (
+              <span className="mt-2 block text-body-sm text-text-subtle">
+                Error reference: {error.digest}
+              </span>
+            ) : null}
+          </>
+        }
+        onRetry={retry}
+      />
     </main>
   );
 }

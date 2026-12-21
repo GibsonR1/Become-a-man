@@ -37,7 +37,8 @@ export function ProgressBar({
   const text = determinate ? (valueText ?? `${String(percent)}%`) : "Loading…";
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <div className="flex justify-between gap-4 text-body-sm">
+      {/* In narrow places (a sidebar card) the value wraps under the label rather than squeezing it. */}
+      <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 text-body-sm">
         <span className="font-semibold text-text">{label}</span>
         <span className="text-text-muted numeric" aria-hidden="true">
           {text}

@@ -2,7 +2,12 @@ import { ThemeProvider, Toasts } from "@bam/ui";
 import { color } from "@bam/ui/tokens";
 import type { Metadata, Viewport } from "next";
 import { Inter, Oswald } from "next/font/google";
+import { cookies } from "next/headers";
 import type { ReactNode } from "react";
+import { DevToolbar } from "@/components/shells/DevToolbar";
+import { NextLinkProvider } from "@/components/providers/NextLinkProvider";
+import { devRoutesEnabled } from "@/lib/data-source-config";
+import { parsePersona, parseScenario, PERSONA_COOKIE, SCENARIO_COOKIE } from "@/lib/mock-cookies";
 import "./globals.css";
 
 const oswald = Oswald({
@@ -30,7 +35,21 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   // Dark is the default theme; ThemeProvider updates this when a member picks light.
   themeColor: color.dark.bg,
+  // Lets the bottom tab bar pad itself for the iPhone home indicator (safe-area insets).
+  viewportFit: "cover",
 };
+
+/** The DevToolbar exists only for mock data outside production builds (Part 08 dev routes). */
+async function MockDevToolbar() {
+  if (!devRoutesEnabled(process.env)) return null;
+  const jar = await cookies();
+  return (
+    <DevToolbar
+      persona={parsePersona(jar.get(PERSONA_COOKIE)?.value) ?? "signed-out"}
+      scenario={parseScenario(jar.get(SCENARIO_COOKIE)?.value)}
+    />
+  );
+}
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
@@ -38,7 +57,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang="en" className={`${oswald.variable} ${inter.variable}`} suppressHydrationWarning>
       <body>
         <ThemeProvider>
-          {children}
+          <NextLinkProvider>
+            {children}
+            <MockDevToolbar />
+          </NextLinkProvider>
           <Toasts />
         </ThemeProvider>
       </body>

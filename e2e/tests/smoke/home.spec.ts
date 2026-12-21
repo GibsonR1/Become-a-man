@@ -11,7 +11,8 @@ test(
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle("Become-A-Man");
     await expect(page.getByRole("heading", { level: 1, name: "Become-A-Man" })).toBeVisible();
-    await expect(page.getByRole("listitem")).toHaveCount(6);
+    // The six pillars on the holding page; the site header and footer (Part 09) have their own lists.
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(6);
     await page.waitForLoadState("networkidle");
     expect(problems).toEqual([]);
   },

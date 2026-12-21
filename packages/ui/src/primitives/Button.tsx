@@ -1,44 +1,10 @@
 "use client";
 
-import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import type { ComponentProps, MouseEvent, ReactNode } from "react";
 import { cn } from "../lib/cn";
+import { buttonVariants, type ButtonSize, type ButtonVariant } from "./button-variants";
 import { Spinner } from "./Spinner";
-
-export const buttonVariants = cva(
-  [
-    "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap",
-    "no-underline transition-[background-color,border-color,color,scale] duration-(--duration-fast) ease-standard",
-    "active:scale-[0.98] motion-reduce:active:scale-100",
-    // Disabled: still focusable and announced; 70% opacity keeps text at 3:1 (DISABLED_OPACITY).
-    "aria-disabled:cursor-not-allowed aria-disabled:opacity-70 aria-disabled:active:scale-100",
-    "[&_svg]:shrink-0",
-  ],
-  {
-    variants: {
-      variant: {
-        primary: "bg-accent text-on-accent hover:bg-accent-hover",
-        secondary:
-          "border-2 border-steel-text bg-transparent text-steel-text hover:bg-surface-raised",
-        ghost: "bg-transparent text-text hover:bg-surface-raised",
-        destructive: "bg-danger text-bg hover:bg-danger/90",
-        link: "h-auto min-h-6 px-0 text-accent-text underline underline-offset-4 hover:no-underline",
-      },
-      size: {
-        sm: "h-9 px-3 text-body-sm [&_svg]:size-4",
-        md: "h-11 px-4 text-body [&_svg]:size-5",
-        lg: "h-13 px-6 text-body-lg [&_svg]:size-5",
-      },
-      fullWidth: { true: "w-full", false: "" },
-    },
-    compoundVariants: [{ variant: "link", className: "h-auto px-0" }],
-    defaultVariants: { variant: "primary", size: "md", fullWidth: false },
-  },
-);
-
-export type ButtonVariant = NonNullable<VariantProps<typeof buttonVariants>["variant"]>;
-export type ButtonSize = NonNullable<VariantProps<typeof buttonVariants>["size"]>;
 
 export interface ButtonProps extends Omit<ComponentProps<"button">, "disabled"> {
   readonly variant?: ButtonVariant;

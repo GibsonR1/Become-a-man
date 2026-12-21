@@ -1,6 +1,6 @@
 import { cn } from "../lib/cn";
 import { AppLink } from "../primitives/AppLink";
-import { buttonVariants } from "../primitives/Button";
+import { buttonVariants } from "../primitives/button-variants";
 import type { SectionCta } from "./Hero";
 
 export interface CTASectionProps {

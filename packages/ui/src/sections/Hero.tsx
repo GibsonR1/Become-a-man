@@ -1,7 +1,7 @@
 import { Emblem } from "../brand/Emblem";
 import { cn } from "../lib/cn";
 import { AppLink } from "../primitives/AppLink";
-import { buttonVariants } from "../primitives/Button";
+import { buttonVariants } from "../primitives/button-variants";
 
 export interface SectionCta {
   readonly label: string;
