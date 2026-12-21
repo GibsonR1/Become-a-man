@@ -1,0 +1,31 @@
+{
+  "name": "@bam/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tsconfig/base.json": "./tsconfig/base.json",
+    "./tsconfig/nextjs.json": "./tsconfig/nextjs.json",
+    "./tsconfig/react-library.json": "./tsconfig/react-library.json",
+    "./tsconfig/node-library.json": "./tsconfig/node-library.json",
+    "./eslint/base": "./eslint/base.js",
+    "./eslint/react": "./eslint/react.js",
+    "./eslint/next": "./eslint/next.js",
+    "./prettier": "./prettier/index.json",
+    "./eslint/node": "./eslint/node.js",
+    "./vitest/setup-dom": "./vitest/setup-dom.ts"
+  },
+  "dependencies": {
+    "@eslint/js": "10.0.1",
+    "@next/eslint-plugin-next": "16.5.3",
+    "eslint": "10.17.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "typescript-eslint": "8.76.0"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  }
+}

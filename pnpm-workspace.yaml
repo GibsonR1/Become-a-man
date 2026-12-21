@@ -1,0 +1,16 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "e2e"
+
+# eslint-plugin-react 7.37 and eslint-plugin-jsx-a11y 6.10 declare peer support up to
+# ESLint 9, but run on ESLint 10 with our config (verified in Part 01, docs/QUESTIONS.md Q52).
+# These overrides widen only their declared eslint peer range.
+overrides:
+  "eslint-plugin-react>eslint:peer": "^9.7 || ^10"
+  "eslint-plugin-jsx-a11y>eslint:peer": "^9 || ^10"
+
+# Install scripts are opt-in (pnpm 12). esbuild (used by tsx) works from its platform
+# binary package without its install script, so the script stays off (Part 03).
+allowBuilds:
+  esbuild: false

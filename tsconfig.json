@@ -1,0 +1,11 @@
+{
+  "extends": "@bam/config/tsconfig/node-library.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "allowImportingTsExtensions": true,
+    "lib": ["ES2023", "DOM"],
+    "types": ["node"]
+  },
+  "include": ["vitest.config.ts", "eslint.config.mjs", "prettier.config.mjs", "scripts/**/*.mjs"]
+}

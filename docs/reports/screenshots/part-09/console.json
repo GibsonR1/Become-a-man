@@ -1,0 +1,53 @@
+{
+  "problems": [],
+  "expectedFromErrorScenario": [
+    {
+      "shot": "app__free__error__375__dark",
+      "problem": "console error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "shot": "app__free__error__375__light",
+      "problem": "console error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "shot": "app__free__error__768__dark",
+      "problem": "console error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "shot": "app__free__error__768__light",
+      "problem": "console error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "shot": "app__free__error__1280__dark",
+      "problem": "console error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "shot": "app__free__error__1280__light",
+      "problem": "console error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "shot": "app__core__error__375__dark",
+      "problem": "console error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "shot": "app__core__error__375__light",
+      "problem": "console error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "shot": "app__core__error__768__dark",
+      "problem": "console error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "shot": "app__core__error__768__light",
+      "problem": "console error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "shot": "app__core__error__1280__dark",
+      "problem": "console error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "shot": "app__core__error__1280__light",
+      "problem": "console error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    }
+  ]
+}

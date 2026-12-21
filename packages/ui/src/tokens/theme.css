@@ -1,0 +1,200 @@
+/*
+ * Generated — edit tokens.ts.
+ * Run `pnpm --filter @bam/ui tokens` after changing packages/ui/src/tokens/tokens.ts.
+ * A unit test fails when this file is out of date.
+ */
+
+/* Dark is the default theme (docs/PLAN.md: dark mode first). */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bam-color-bg: #0e0f11;
+  --bam-color-surface: #1a1c20;
+  --bam-color-surface-raised: #23262b;
+  --bam-color-text: #ede8df;
+  --bam-color-text-muted: #a39d93;
+  --bam-color-text-subtle: #938d84;
+  --bam-color-accent: #b8863b;
+  --bam-color-on-accent: #0e0f11;
+  --bam-color-accent-text: #d4a257;
+  --bam-color-accent-hover: #c99a4e;
+  --bam-color-accent-graphic: #b8863b;
+  --bam-color-steel: #6e8ba3;
+  --bam-color-steel-text: #8fa9be;
+  --bam-color-success: #6faf7f;
+  --bam-color-warning: #d9a441;
+  --bam-color-danger: #e0756c;
+  --bam-color-border: #33373d;
+  --bam-color-border-input: #6b7079;
+  --bam-color-focus-ring: #d4a257;
+  --bam-color-pillar-mind: #8fa9be;
+  --bam-color-pillar-strength: #e0756c;
+  --bam-color-pillar-character: #d4a257;
+  --bam-color-pillar-connection: #6faf7f;
+  --bam-color-pillar-mission: #c9b48a;
+  --bam-color-pillar-spirit: #b39ddb;
+  --bam-shadow-sm: none;
+  --bam-shadow-md: none;
+  --bam-shadow-lg: none;
+  --bam-shadow-popover: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bam-color-bg: #f6f3ee;
+  --bam-color-surface: #ffffff;
+  --bam-color-surface-raised: #efebe4;
+  --bam-color-text: #16181b;
+  --bam-color-text-muted: #55514b;
+  --bam-color-text-subtle: #6e6961;
+  --bam-color-accent: #b8863b;
+  --bam-color-on-accent: #16181b;
+  --bam-color-accent-text: #8a6224;
+  --bam-color-accent-hover: #c99a4e;
+  --bam-color-accent-graphic: #a2772f;
+  --bam-color-steel: #4a6378;
+  --bam-color-steel-text: #3e5567;
+  --bam-color-success: #2f6b3e;
+  --bam-color-warning: #8a5a00;
+  --bam-color-danger: #a33a32;
+  --bam-color-border: #d8d2c8;
+  --bam-color-border-input: #857e73;
+  --bam-color-focus-ring: #8a6224;
+  --bam-color-pillar-mind: #3e5567;
+  --bam-color-pillar-strength: #a33a32;
+  --bam-color-pillar-character: #8a6224;
+  --bam-color-pillar-connection: #2f6b3e;
+  --bam-color-pillar-mission: #6e5c2e;
+  --bam-color-pillar-spirit: #5e4b8b;
+  --bam-shadow-sm: 0 1px 2px rgb(22 24 27 / 0.06);
+  --bam-shadow-md: 0 4px 12px rgb(22 24 27 / 0.08);
+  --bam-shadow-lg: 0 12px 32px rgb(22 24 27 / 0.12);
+  --bam-shadow-popover: 0 12px 32px rgb(22 24 27 / 0.12);
+}
+
+:root {
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --duration-celebrate: 900ms;
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-header: 20;
+  --z-dropdown: 30;
+  --z-sheet: 40;
+  --z-dialog: 50;
+  --z-toast: 60;
+}
+
+/* Tailwind theme. Defaults are cleared so only these tokens exist as utilities. */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--bam-color-bg);
+  --color-surface: var(--bam-color-surface);
+  --color-surface-raised: var(--bam-color-surface-raised);
+  --color-text: var(--bam-color-text);
+  --color-text-muted: var(--bam-color-text-muted);
+  --color-text-subtle: var(--bam-color-text-subtle);
+  --color-accent: var(--bam-color-accent);
+  --color-on-accent: var(--bam-color-on-accent);
+  --color-accent-text: var(--bam-color-accent-text);
+  --color-accent-hover: var(--bam-color-accent-hover);
+  --color-accent-graphic: var(--bam-color-accent-graphic);
+  --color-steel: var(--bam-color-steel);
+  --color-steel-text: var(--bam-color-steel-text);
+  --color-success: var(--bam-color-success);
+  --color-warning: var(--bam-color-warning);
+  --color-danger: var(--bam-color-danger);
+  --color-border: var(--bam-color-border);
+  --color-border-input: var(--bam-color-border-input);
+  --color-focus-ring: var(--bam-color-focus-ring);
+  --color-pillar-mind: var(--bam-color-pillar-mind);
+  --color-pillar-strength: var(--bam-color-pillar-strength);
+  --color-pillar-character: var(--bam-color-pillar-character);
+  --color-pillar-connection: var(--bam-color-pillar-connection);
+  --color-pillar-mission: var(--bam-color-pillar-mission);
+  --color-pillar-spirit: var(--bam-color-pillar-spirit);
+  /* shadcn/ui names, aliased to our roles (tokens.ts: shadcnAliases). */
+  --color-background: var(--bam-color-bg);
+  --color-foreground: var(--bam-color-text);
+  --color-card: var(--bam-color-surface);
+  --color-card-foreground: var(--bam-color-text);
+  --color-popover: var(--bam-color-surface-raised);
+  --color-popover-foreground: var(--bam-color-text);
+  --color-primary: var(--bam-color-accent);
+  --color-primary-foreground: var(--bam-color-on-accent);
+  --color-secondary: var(--bam-color-surface-raised);
+  --color-secondary-foreground: var(--bam-color-text);
+  --color-muted: var(--bam-color-surface-raised);
+  --color-muted-foreground: var(--bam-color-text-muted);
+  --color-destructive: var(--bam-color-danger);
+  --color-input: var(--bam-color-border-input);
+  --color-ring: var(--bam-color-focus-ring);
+
+  --font-*: initial;
+  --font-display: var(--font-oswald), "Arial Narrow", "Roboto Condensed", ui-sans-serif, sans-serif;
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --text-*: initial;
+  --text-display-2xl: clamp(2.75rem, 2.0249rem + 3.0939vw, 4.5rem);
+  --text-display-2xl--line-height: 1.15;
+  --text-display-2xl--font-weight: 600;
+  --text-display-xl: clamp(2.25rem, 1.732rem + 2.2099vw, 3.5rem);
+  --text-display-xl--line-height: 1.15;
+  --text-display-xl--font-weight: 600;
+  --text-h1: clamp(1.875rem, 1.616rem + 1.105vw, 2.5rem);
+  --text-h1--line-height: 1.15;
+  --text-h1--font-weight: 600;
+  --text-h2: clamp(1.5rem, 1.2928rem + 0.884vw, 2rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--font-weight: 500;
+  --text-h3: clamp(1.25rem, 1.1464rem + 0.442vw, 1.5rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--font-weight: 600;
+  --text-h4: clamp(1.125rem, 1.0732rem + 0.221vw, 1.25rem);
+  --text-h4--line-height: 1.15;
+  --text-h4--font-weight: 600;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--font-weight: 400;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body--font-weight: 400;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.6;
+  --text-body-sm--font-weight: 400;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 500;
+  --text-overline: 0.75rem;
+  --text-overline--line-height: 1.5;
+  --text-overline--font-weight: 600;
+  --text-overline--letter-spacing: 0.12em;
+
+  --spacing: 0.25rem;
+
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-sm: var(--bam-shadow-sm);
+  --shadow-md: var(--bam-shadow-md);
+  --shadow-lg: var(--bam-shadow-lg);
+  --shadow-popover: var(--bam-shadow-popover);
+
+  --ease-*: initial;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}

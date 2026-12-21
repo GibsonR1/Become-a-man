@@ -1,0 +1,17 @@
+import type { Metadata } from "next";
+import { SectionStub } from "@/components/shells/SectionStub";
+
+export const metadata: Metadata = { title: "Blog" };
+
+export default function Page() {
+  return (
+    <div className="mx-auto max-w-[75rem] px-4 py-10 md:px-6 xl:px-8">
+      <SectionStub
+        title="Blog"
+        description="Lessons and wins from the academy."
+        flag="marketing"
+        part={13}
+      />
+    </div>
+  );
+}

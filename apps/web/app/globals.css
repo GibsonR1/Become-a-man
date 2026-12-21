@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "@bam/ui/tokens/theme.css";
+@import "@bam/ui/styles/motion.css";
+
+@source "../../../packages/ui/src";
+
+/* Themes are chosen by the member (data-theme on <html>), not by the system setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/*
+ * Forced states for the styleguide: data-force-state="hover focus active" shows a state
+ * without the pointer or keyboard. Tailwind's own variants are extended, so every
+ * component supports it with no extra classes.
+ */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &[data-force-state~="hover"] {
+    @slot;
+  }
+}
+@custom-variant active {
+  &:active {
+    @slot;
+  }
+  &[data-force-state~="active"] {
+    @slot;
+  }
+}
+@custom-variant focus-visible {
+  &:focus-visible {
+    @slot;
+  }
+  &[data-force-state~="focus"] {
+    @slot;
+  }
+}
+
+/* Tabular figures for scores, timers and counts. */
+@utility numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Sticky headers (64 px) and the mobile tab bar (56 px + safe area) never cover the
+       focused element or an anchor target (WCAG 2.4.11). */
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  body {
+    @apply bg-bg font-sans text-body text-text antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-display tracking-[0.02em] text-balance uppercase;
+  }
+
+  h1 {
+    @apply text-h1;
+  }
+
+  h2 {
+    @apply text-h2;
+  }
+
+  h3 {
+    @apply text-h3;
+  }
+
+  h4 {
+    @apply text-h4;
+  }
+
+  a {
+    @apply text-accent-text underline underline-offset-4;
+  }
+
+  :focus-visible,
+  [data-force-state~="focus"] {
+    outline: 2px solid var(--bam-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--bam-color-accent);
+    color: var(--bam-color-on-accent);
+  }
+}
+
+/*
+ * Reduced motion (docs/BUILD_PLAN.md §6.4): no animations or transforms in motion; only
+ * opacity fades of 120 ms or less remain.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity !important;
+    transition-duration: min(var(--duration-fast), 120ms) !important;
+    scroll-behavior: auto !important;
+  }
+}

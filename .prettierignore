@@ -1,0 +1,15 @@
+node_modules
+.next
+.turbo
+dist
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+next-env.d.ts
+# Planning documents and installed skills are hand-written Markdown; keep them exactly as written.
+docs/
+.claude/
+CLAUDE.md
+# Written and kept up to date by `next dev` (Next.js agent rules).
+apps/web/AGENTS.md
